@@ -1,258 +1,334 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1100" width="1920" height="1100" role="img" aria-label="Claude-BugHunter Capability Map — 3-layer architecture with 112 skills">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1718" width="1920" height="1718" role="img" aria-label="BugHunter-Pro Capability Map — 3-layer architecture with 112 skills">
   <defs>
     <linearGradient id="cm-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a0a0e"/>
-      <stop offset="100%" stop-color="#101018"/>
+      <stop offset="0%" stop-color="#07070c"/><stop offset="55%" stop-color="#0f0f17"/><stop offset="100%" stop-color="#0b1016"/>
+    </linearGradient>
+    <radialGradient id="cm-gold" cx="50%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#ffc34d" stop-opacity="0.10"/><stop offset="100%" stop-color="#ffc34d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cm-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2d4f"/><stop offset="100%" stop-color="#ffc34d"/>
     </linearGradient>
     <pattern id="cm-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a26" stroke-width="0.5"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1b27" stroke-width="0.6"/>
     </pattern>
-    <filter id="cm-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="layer-1-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e2a3e" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#0f1620" stop-opacity="0.4"/>
-    </linearGradient>
-    <linearGradient id="layer-2-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a1218" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#1f0a0d" stop-opacity="0.4"/>
-    </linearGradient>
-    <linearGradient id="layer-3-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0e2818" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#08160e" stop-opacity="0.4"/>
-    </linearGradient>
   </defs>
-
-  <rect width="1920" height="1100" fill="url(#cm-bg)"/>
-  <rect width="1920" height="1100" fill="url(#cm-grid)"/>
-
-  <g stroke="#ff2d4f" stroke-width="2" fill="none">
-    <path d="M 40 30 L 20 30 L 20 50"/>
-    <path d="M 1880 30 L 1900 30 L 1900 50"/>
-    <path d="M 40 1070 L 20 1070 L 20 1050"/>
-    <path d="M 1880 1070 L 1900 1070 L 1900 1050"/>
-  </g>
-
-  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#5a5a6a" letter-spacing="2">
-    <text x="60" y="60">▸ CAPABILITY MAP</text>
-    <text x="780" y="60">· 112 SKILLS · 3 LAYERS · 7 DOMAINS · 681+ DISCLOSED PATTERNS ·</text>
-    <text x="1860" y="60" text-anchor="end">DOC ▸ ARCHITECTURE.0X02</text>
-  </g>
-  <line x1="40" y1="78" x2="1880" y2="78" stroke="#2a2a35" stroke-width="1"/>
-
-  <!-- LAYER 03 · SHIP IT (top) -->
-  <g transform="translate(0, 110)">
-    <rect x="40" y="0" width="1840" height="220" fill="url(#layer-3-bg)" stroke="#16542a" stroke-width="1" stroke-opacity="0.4"/>
-    <g transform="translate(60, 32)">
-      <rect x="0" y="-14" width="3" height="20" fill="#22c55e"/>
-      <text x="14" y="0" font-family="ui-monospace, monospace" font-size="14" fill="#22c55e" letter-spacing="3" font-weight="700">◆ LAYER 03 · SHIP IT</text>
-      <text x="280" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#5a5a6a" letter-spacing="2">// validate · capture · submit</text>
-      <text x="1820" y="0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5a5a6a" letter-spacing="2">5 SKILLS · 0X03</text>
-    </g>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <g transform="translate(60, 70)">
-        <rect width="340" height="120" fill="#0a1410" stroke="#22c55e" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="20" font-weight="700" fill="#ffffff">triage-validation</text>
-        <text x="322" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">SH-01</text>
-        <text x="18" y="60" font-size="13" fill="#86c499">7-Question Gate</text>
-        <text x="18" y="82" font-size="12" fill="#5a8a6a">PASS · KILL · DOWNGRADE</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#22c55e">/triage  /validate</text>
-      </g>
-
-      <g transform="translate(420, 70)">
-        <rect width="340" height="120" fill="#0a1410" stroke="#22c55e" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="20" font-weight="700" fill="#ffffff">evidence-hygiene</text>
-        <text x="322" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">SH-02</text>
-        <text x="18" y="60" font-size="13" fill="#86c499">cookie redact · PII black-bar</text>
-        <text x="18" y="82" font-size="12" fill="#5a8a6a">HAR scrub · screenshot order</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#22c55e">★ ORIGINAL</text>
-      </g>
-
-      <g transform="translate(780, 70)">
-        <rect width="340" height="120" fill="#0a1410" stroke="#22c55e" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="20" font-weight="700" fill="#ffffff">report-writing</text>
-        <text x="322" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">SH-03</text>
-        <text x="18" y="60" font-size="13" fill="#86c499">H1 · Bugcrowd · Intigriti · Immunefi</text>
-        <text x="18" y="82" font-size="12" fill="#5a8a6a">CVSS 3.1 + 4.0 · impact-first</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#22c55e">/report</text>
-      </g>
-
-      <g transform="translate(1140, 70)">
-        <rect width="340" height="120" fill="#0a1410" stroke="#22c55e" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="20" font-weight="700" fill="#ffffff">bugcrowd-reporting</text>
-        <text x="322" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">SH-04</text>
-        <text x="18" y="60" font-size="13" fill="#86c499">VRT fallback · severity request</text>
-        <text x="18" y="82" font-size="12" fill="#5a8a6a">OOS rebuttals · chain refs</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#22c55e">★ ORIGINAL</text>
-      </g>
-
-      <g transform="translate(1500, 70)">
-        <rect width="340" height="120" fill="#0a1410" stroke="#22c55e" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="20" font-weight="700" fill="#ffffff">security-arsenal</text>
-        <text x="322" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">SH-05</text>
-        <text x="18" y="60" font-size="13" fill="#86c499">payloads · bypass tables</text>
-        <text x="18" y="82" font-size="12" fill="#5a8a6a">wordlists · gf patterns</text>
-      </g>
-    </g>
-  </g>
-
-  <!-- ARROW: Layer 02 -> Layer 03 -->
-  <g transform="translate(960, 350)">
-    <text x="0" y="0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a" letter-spacing="2">▲ findings flow up</text>
-    <line x1="-30" y1="6" x2="30" y2="6" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.5"/>
-    <path d="M 0 12 L -8 22 L 8 22 Z" fill="#ff2d4f" fill-opacity="0.5"/>
-  </g>
-
-  <!-- LAYER 02 · HUNT ARSENAL (middle, biggest) -->
-  <g transform="translate(0, 380)">
-    <rect x="40" y="0" width="1840" height="380" fill="url(#layer-2-bg)" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.4"/>
-    <g transform="translate(60, 32)">
-      <rect x="0" y="-14" width="3" height="20" fill="#ff2d4f"/>
-      <text x="14" y="0" font-family="ui-monospace, monospace" font-size="14" fill="#ff2d4f" letter-spacing="3" font-weight="700">◆ LAYER 02 · HUNT ARSENAL</text>
-      <text x="380" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#5a5a6a" letter-spacing="2">// 24 vuln classes · curated from disclosed H1 PoCs</text>
-      <text x="1820" y="0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#ff2d4f" letter-spacing="2">★ AUTHOR-CURATED · 0X02</text>
-    </g>
-
-    <!-- Sub-row 1: Web App -->
-    <g transform="translate(60, 80)" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <text x="0" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#fed7aa" letter-spacing="2" font-weight="600">[A] WEB APP</text>
-      <text x="120" y="0" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a">7 classes · 226 reports</text>
-      <g transform="translate(0, 14)">
-        <g transform="translate(0,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">XSS</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">174</text><text x="14" y="38" font-size="10" fill="#86826a">stored · reflected · DOM</text></g>
-        <g transform="translate(232,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">IDOR</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">26</text><text x="14" y="38" font-size="10" fill="#86826a">cross-tenant · UUID guess</text></g>
-        <g transform="translate(464,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">SQLi</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">8</text><text x="14" y="38" font-size="10" fill="#86826a">classic · blind · time-based</text></g>
-        <g transform="translate(696,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">XXE</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">4</text><text x="14" y="38" font-size="10" fill="#86826a">in-band · OOB · DOCX</text></g>
-        <g transform="translate(928,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">CSRF</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">10</text><text x="14" y="38" font-size="10" fill="#86826a">chain-required · token bypass</text></g>
-        <g transform="translate(1160,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Upload</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">10×</text><text x="14" y="38" font-size="10" fill="#86826a">10 bypass tables · polyglot</text></g>
-        <g transform="translate(1392,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">SSTI</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">5×</text><text x="14" y="38" font-size="10" fill="#86826a">Jinja · Twig · Freemarker</text></g>
-      </g>
-    </g>
-
-    <!-- Sub-row 2: Auth -->
-    <g transform="translate(60, 160)" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <text x="0" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#fed7aa" letter-spacing="2" font-weight="600">[B] AUTH &amp; IDENTITY</text>
-      <text x="180" y="0" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a">5 classes · 14+ reports</text>
-      <g transform="translate(0, 14)">
-        <g transform="translate(0,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">OAuth</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">10</text><text x="14" y="38" font-size="10" fill="#86826a">redirect_uri · state · code theft</text></g>
-        <g transform="translate(232,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">SAML</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">8×</text><text x="14" y="38" font-size="10" fill="#86826a">XSW1-XSW8 · sig stripping</text></g>
-        <g transform="translate(464,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">ATO</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">9×</text><text x="14" y="38" font-size="10" fill="#86826a">9 paths · password reset · OAuth</text></g>
-        <g transform="translate(696,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">MFA-bypass</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">7×</text><text x="14" y="38" font-size="10" fill="#86826a">7 patterns · OTP brute · race</text></g>
-        <g transform="translate(928,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Auth-bypass</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">4</text><text x="14" y="38" font-size="10" fill="#86826a">access control · privesc</text></g>
-      </g>
-    </g>
-
-    <!-- Sub-row 3: API/Infra -->
-    <g transform="translate(60, 240)" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <text x="0" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#fed7aa" letter-spacing="2" font-weight="600">[C] API &amp; INFRA</text>
-      <text x="160" y="0" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a">6 classes · 90+ reports</text>
-      <g transform="translate(0, 14)">
-        <g transform="translate(0,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">SSRF</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">9</text><text x="14" y="38" font-size="10" fill="#86826a">11 IP-bypass · cloud meta</text></g>
-        <g transform="translate(232,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">RCE</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">67</text><text x="14" y="38" font-size="10" fill="#86826a">crown jewel · deserialization</text></g>
-        <g transform="translate(464,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">GraphQL</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">3</text><text x="14" y="38" font-size="10" fill="#86826a">introspection · alias batching</text></g>
-        <g transform="translate(696,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">API-misconfig</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">4×</text><text x="14" y="38" font-size="10" fill="#86826a">mass-assign · JWT · proto pollute</text></g>
-        <g transform="translate(928,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Cloud-misconfig</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">5×</text><text x="14" y="38" font-size="10" fill="#86826a">S3 · K8s · CI/CD · Lambda</text></g>
-        <g transform="translate(1160,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Subdomain TO</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">11</text><text x="14" y="38" font-size="10" fill="#86826a">27+ provider fingerprints</text></g>
-      </g>
-    </g>
-
-    <!-- Sub-row 4: Advanced -->
-    <g transform="translate(60, 320)" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <text x="0" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#fed7aa" letter-spacing="2" font-weight="600">[D] ADVANCED</text>
-      <text x="130" y="0" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a">6 classes · 244+ reports</text>
-      <g transform="translate(0, 14)">
-        <g transform="translate(0,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Race / TOCTOU</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">3</text><text x="14" y="38" font-size="10" fill="#86826a">double-spend · MFA-via-race</text></g>
-        <g transform="translate(232,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Cache poison</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">4</text><text x="14" y="38" font-size="10" fill="#86826a">CDN · deception · X-Fwd-*</text></g>
-        <g transform="translate(464,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">HTTP smuggling</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">4×</text><text x="14" y="38" font-size="10" fill="#86826a">CL.TE · TE.CL · H2.CL</text></g>
-        <g transform="translate(696,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Business logic</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">7</text><text x="14" y="38" font-size="10" fill="#86826a">coupon · referral · checkout</text></g>
-        <g transform="translate(928,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">LLM / agentic AI</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">10×</text><text x="14" y="38" font-size="10" fill="#86826a">prompt injection · ASI01-10</text></g>
-        <g transform="translate(1160,0)"><rect width="220" height="48" fill="#1a1410" stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.6"/><text x="14" y="22" font-size="14" font-weight="700" fill="#ffffff">Misc · catch-all</text><text x="206" y="22" text-anchor="end" font-size="11" fill="#fed7aa" font-family="monospace">225</text><text x="14" y="38" font-size="10" fill="#86826a">long tail of disclosed reports</text></g>
-      </g>
-    </g>
-  </g>
-
-  <!-- ARROW: Layer 01 -> Layer 02 -->
-  <g transform="translate(960, 790)">
-    <text x="0" y="0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5a5a6a" letter-spacing="2">▲ leads from recon · skills auto-trigger by topic</text>
-    <line x1="-30" y1="6" x2="30" y2="6" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.5"/>
-    <path d="M 0 12 L -8 22 L 8 22 Z" fill="#ff2d4f" fill-opacity="0.5"/>
-  </g>
-
-  <!-- LAYER 01 · METHODOLOGY + RECON (bottom) -->
-  <g transform="translate(0, 820)">
-    <rect x="40" y="0" width="1840" height="220" fill="url(#layer-1-bg)" stroke="#1e3a5f" stroke-width="1" stroke-opacity="0.4"/>
-    <g transform="translate(60, 32)">
-      <rect x="0" y="-14" width="3" height="20" fill="#3b82f6"/>
-      <text x="14" y="0" font-family="ui-monospace, monospace" font-size="14" fill="#3b82f6" letter-spacing="3" font-weight="700">◆ LAYER 01 · METHODOLOGY + RECON</text>
-      <text x="450" y="0" font-family="ui-monospace, monospace" font-size="13" fill="#5a5a6a" letter-spacing="2">// scope · plan · enumerate · feed the hunt</text>
-      <text x="1820" y="0" text-anchor="end" font-family="ui-monospace, monospace" font-size="13" fill="#5a5a6a" letter-spacing="2">6 SKILLS · 0X01</text>
-    </g>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, sans-serif">
-      <g transform="translate(60, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">bug-bounty</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-01</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">master orchestrator</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">routes to other skills</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">VENDORED</text>
-      </g>
-
-      <g transform="translate(360, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">bb-methodology</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-02</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">5-phase non-linear flow</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">+ critical-thinking framework</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">VENDORED</text>
-      </g>
-
-      <g transform="translate(660, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">osint-methodology</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-03</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">5-stage recon pipeline</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">29-type asset graph · severity</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">★ ORIGINAL</text>
-      </g>
-
-      <g transform="translate(960, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">offensive-osint</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-04</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">15 reference modules</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">progressive-disclosure arsenal</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">★ ORIGINAL</text>
-      </g>
-
-      <g transform="translate(1260, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">web2-recon</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-05</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">subfinder · dnsx · httpx</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">katana · waybackurls · gau</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">VENDORED</text>
-      </g>
-
-      <g transform="translate(1560, 70)">
-        <rect width="280" height="120" fill="#0a1018" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="18" y="32" font-size="18" font-weight="700" fill="#ffffff">bb-local-toolkit</text>
-        <text x="262" y="32" text-anchor="end" font-size="11" font-family="ui-monospace, monospace" fill="#5a5a6a">MR-06</text>
-        <text x="18" y="60" font-size="13" fill="#93b8e0">full pipeline router</text>
-        <text x="18" y="82" font-size="12" fill="#5a7a9a">local cloned BB repos</text>
-        <text x="18" y="100" font-size="11" font-family="ui-monospace, monospace" fill="#3b82f6">★ ORIGINAL</text>
-      </g>
-    </g>
-  </g>
-
-  <!-- Footer legend -->
-  <g transform="translate(60, 1075)" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" letter-spacing="2">
-    <text x="0" y="0" fill="#22c55e">★ ORIGINAL</text>
-    <text x="120" y="0" fill="#5a5a6a">= author-curated</text>
-    <text x="280" y="0" fill="#3b82f6">VENDORED</text>
-    <text x="380" y="0" fill="#5a5a6a">= shuvonsec/claude-bug-bounty (MIT)</text>
-    <text x="1860" y="0" text-anchor="end" fill="#ff2d4f" font-weight="600">CAPABILITY MAP · END</text>
-  </g>
+  <rect width="1920" height="1718" fill="url(#cm-bg)"/>
+  <rect width="1920" height="1718" fill="url(#cm-grid)"/>
+  <rect width="1920" height="1718" fill="url(#cm-gold)"/>
+  <g stroke="#ffc34d" stroke-width="2" fill="none"><path d="M 40 30 L 20 30 L 20 50"/><path d="M 1880 30 L 1900 30 L 1900 50"/><path d="M 40 1688 L 20 1688 L 20 1668"/><path d="M 1880 1688 L 1900 1688 L 1900 1668"/></g>
+  <text x="60" y="60" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#ffc34d" font-weight="800" text-anchor="start" letter-spacing="2">▸ CAPABILITY MAP · BUGHUNTER-PRO 3.0</text>
+  <text x="960.0" y="60" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#9a9aa8" font-weight="400" text-anchor="middle" letter-spacing="2">· 112 SKILLS · 3 LAYERS · 7 HUNT DOMAINS · 1,147 CITED H1 REPORTS ·</text>
+  <text x="1860" y="60" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#5f6070" font-weight="400" text-anchor="end" letter-spacing="2">DOC ▸ ARCHITECTURE.0X02</text>
+  <line x1="40" y1="78" x2="1880" y2="78" stroke="url(#cm-rule)" stroke-width="1.5"/>
+  <rect x="40" y="110" width="1840" height="232" fill="#3ddc84" fill-opacity="0.045" stroke="#3ddc84" stroke-opacity="0.35"/>
+  <rect x="60" y="129" width="3" height="20" fill="#3ddc84"/>
+  <text x="74" y="144" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#3ddc84" font-weight="800" text-anchor="start" letter-spacing="3">◆ LAYER 03 · SHIP IT + AFTER THE FINDING</text>
+  <text x="552.0" y="144" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="start" letter-spacing="2">// validate · capture · report · fix · retest · detect</text>
+  <text x="1860" y="144" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="end" letter-spacing="2">8 SKILLS · 0X03</text>
+  <rect x="60" y="168" width="435" height="62" rx="6" fill="#0d0e15" stroke="#3ddc84" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="74" y="194" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">triage-validation</text>
+    <text x="74" y="215" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">7-question gate · /triage</text>
+  <rect x="515" y="168" width="435" height="62" rx="6" fill="#0d0e15" stroke="#3ddc84" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="529" y="194" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">evidence-hygiene</text>
+    <text x="529" y="215" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">redaction · HAR scrub</text>
+  <rect x="970" y="168" width="435" height="62" rx="6" fill="#0d0e15" stroke="#3ddc84" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="984" y="194" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">report-writing</text>
+    <text x="984" y="215" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">H1 · Bugcrowd · CVSS</text>
+  <rect x="1425" y="168" width="435" height="62" rx="6" fill="#0d0e15" stroke="#3ddc84" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1439" y="194" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">bugcrowd-reporting</text>
+    <text x="1439" y="215" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">VRT · OOS rebuttals</text>
+  <rect x="60" y="244" width="435" height="62" rx="6" fill="#0d0e15" stroke="#3ddc84" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="74" y="270" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">redteam-report-template</text>
+    <text x="74" y="291" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">red-team deliverable</text>
+  <rect x="515" y="244" width="435" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="529" y="270" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">remediation-advisor</text>
+    <text x="529" y="291" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">fix the class, not the payload</text>
+    <text x="938" y="266" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="970" y="244" width="435" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="984" y="270" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">fix-retest</text>
+    <text x="984" y="291" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">verify fixes, hunt bypasses</text>
+    <text x="1393" y="266" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="1425" y="244" width="435" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="1439" y="270" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#f7f7fb" font-weight="700" text-anchor="start">detection-mapping</text>
+    <text x="1439" y="291" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">Sigma · ATT&amp;CK · Atomic</text>
+    <text x="1848" y="266" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <text x="960.0" y="368" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12" fill="#5f6070" font-weight="400" text-anchor="middle" letter-spacing="2">▲ findings flow up · kb precedent checks duplicates before you report</text>
+  <rect x="40" y="386" width="1840" height="870" fill="#ff2d4f" fill-opacity="0.045" stroke="#ff2d4f" stroke-opacity="0.35"/>
+  <rect x="60" y="405" width="3" height="20" fill="#ff2d4f"/>
+  <text x="74" y="420" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#ff2d4f" font-weight="800" text-anchor="start" letter-spacing="3">◆ LAYER 02 · HUNT ARSENAL</text>
+  <text x="384.0" y="420" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="start" letter-spacing="2">// 74 vuln-class skills + the hunt-dispatch router · auto-trigger by topic</text>
+  <text x="1860" y="420" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="end" letter-spacing="2">75 HUNT-* · 1,147 CITED H1 REPORTS · 0X02</text>
+  <text x="60" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">INJECTION</text>
+  <text x="60" y="486" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">14 skills · 3 new</text>
+  <rect x="290" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">sqli</text>
+  <rect x="512" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">nosqli</text>
+  <rect x="734" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">xss</text>
+  <rect x="956" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">dom</text>
+  <rect x="1178" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">ssti</text>
+  <rect x="1400" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1412" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">expression-injection</text>
+  <rect x="1622" y="448" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="468" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">xxe</text>
+  <rect x="290" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">rce</text>
+  <rect x="512" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">lfi</text>
+  <rect x="734" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">ldap</text>
+  <rect x="956" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="968" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">crlf-injection</text>
+  <rect x="1178" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">html-injection</text>
+  <rect x="1400" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1412" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">prototype-pollution</text>
+  <rect x="1622" y="486" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="506" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">deserialization</text>
+  <text x="60" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">ACCESS &amp; IDENTITY</text>
+  <text x="60" y="576" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">13 skills · 2 new</text>
+  <rect x="290" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">idor</text>
+  <rect x="512" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="524" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">access-control-matrix</text>
+  <rect x="734" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">auth-bypass</text>
+  <rect x="956" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">ato</text>
+  <rect x="1178" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">mfa-bypass</text>
+  <rect x="1400" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1412" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">oauth</text>
+  <rect x="1622" y="538" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="558" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">saml</text>
+  <rect x="290" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">jwt-crypto</text>
+  <rect x="512" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">session</text>
+  <rect x="734" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">forgot-password</text>
+  <rect x="956" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">brute-force</text>
+  <rect x="1178" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">captcha-bypass</text>
+  <rect x="1400" y="576" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1412" y="596" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">email-abuse</text>
+  <text x="60" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">BUSINESS LOGIC</text>
+  <text x="60" y="666" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">7 skills · 3 new</text>
+  <rect x="290" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="302" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">business-logic</text>
+  <rect x="512" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="524" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">entitlement-paywall</text>
+  <rect x="734" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="746" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">workflow-bypass</text>
+  <rect x="956" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">race-condition</text>
+  <rect x="1178" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">fintech-graphql</text>
+  <rect x="1400" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1412" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">parser-differential</text>
+  <rect x="1622" y="628" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="648" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">exceptional-conditions</text>
+  <text x="60" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">SERVER &amp; PROTOCOL</text>
+  <text x="60" y="718" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">13 skills · 2 new</text>
+  <rect x="290" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">ssrf</text>
+  <rect x="512" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">http-smuggling</text>
+  <rect x="734" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">cache-poison</text>
+  <rect x="956" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">host-header</text>
+  <rect x="1178" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">cors</text>
+  <rect x="1400" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1412" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">csrf</text>
+  <rect x="1622" y="680" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="700" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">clickjacking</text>
+  <rect x="290" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">open-redirect</text>
+  <rect x="512" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">websocket</text>
+  <rect x="734" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">grpc</text>
+  <rect x="956" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">tls-network</text>
+  <rect x="1178" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1190" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">app-dos</text>
+  <rect x="1400" y="718" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1412" y="738" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">waf-bypass</text>
+  <text x="60" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">API, DATA &amp; FILES</text>
+  <text x="60" y="808" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">9 skills · 3 new</text>
+  <rect x="290" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">graphql</text>
+  <rect x="512" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">api-misconfig</text>
+  <rect x="734" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">shadow-api</text>
+  <rect x="956" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">spa-api</text>
+  <rect x="1178" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1190" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">info-disclosure</text>
+  <rect x="1400" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1412" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">source-leak</text>
+  <rect x="1622" y="770" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="790" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">file-upload</text>
+  <rect x="290" y="808" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="302" y="828" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">file-processing</text>
+  <rect x="512" y="808" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="524" y="828" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">crypto-misuse</text>
+  <text x="60" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">FRAMEWORKS &amp; INFRA</text>
+  <text x="60" y="898" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">12 skills · 1 new</text>
+  <rect x="290" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">nextjs</text>
+  <rect x="512" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">nodejs</text>
+  <rect x="734" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">laravel</text>
+  <rect x="956" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">springboot</text>
+  <rect x="1178" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="1190" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">django</text>
+  <rect x="1400" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1412" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">aspnet</text>
+  <rect x="1622" y="860" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="880" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">sharepoint</text>
+  <rect x="290" y="898" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="302" y="918" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">ntlm-info</text>
+  <rect x="512" y="898" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="524" y="918" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">k8s</text>
+  <rect x="734" y="898" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="746" y="918" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">cicd</text>
+  <rect x="956" y="898" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="918" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">cloud-misconfig</text>
+  <rect x="1178" y="898" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="918" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">subdomain</text>
+  <text x="60" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">CLIENTS &amp; AI</text>
+  <text x="60" y="988" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">7 skills · 3 new</text>
+  <rect x="290" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="302" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">mobile-webview-deeplink</text>
+  <rect x="512" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="524" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">electron-desktop</text>
+  <rect x="734" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ffc34d" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="746" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#ffc34d" font-weight="700" text-anchor="start">browser-extension</text>
+  <rect x="956" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="968" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">llm-ai</text>
+  <rect x="1178" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1190" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">rag-vector</text>
+  <rect x="1400" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1412" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">misc</text>
+  <rect x="1622" y="950" width="214" height="30" rx="4" fill="#0d0e15" stroke="#ff2d4f" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1634" y="970" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#f7f7fb" font-weight="500" text-anchor="start">dispatch (router)</text>
+  <text x="60" y="1024" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">SUPPORT</text>
+  <rect x="290" y="1006" width="380" height="58" rx="6" fill="#0d0e15" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="304" y="1032" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#f7f7fb" font-weight="700" text-anchor="start">security-arsenal</text>
+    <text x="304" y="1053" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">payloads · bypass tables</text>
+  <rect x="685" y="1006" width="380" height="58" rx="6" fill="#0d0e15" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="699" y="1032" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#f7f7fb" font-weight="700" text-anchor="start">exploit-completion</text>
+    <text x="699" y="1053" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">finish the chain</text>
+  <rect x="1080" y="1006" width="380" height="58" rx="6" fill="#0d0e15" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1094" y="1032" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#f7f7fb" font-weight="700" text-anchor="start">web3-audit</text>
+    <text x="1094" y="1053" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">smart contracts</text>
+  <rect x="1475" y="1006" width="380" height="58" rx="6" fill="#0d0e15" stroke="#ff2d4f" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1489" y="1032" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" fill="#f7f7fb" font-weight="700" text-anchor="start">meme-coin-audit</text>
+    <text x="1489" y="1053" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">token rug-pull checks</text>
+  <text x="60" y="1104" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#f7f7fb" font-weight="800" text-anchor="start" letter-spacing="2">ENTERPRISE &amp; RED TEAM</text>
+  <text x="60" y="1122" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="11" fill="#5f6070" font-weight="400" text-anchor="start" letter-spacing="1">authorized engagements</text>
+  <rect x="290" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="304" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">m365-entra-attack</text>
+    <text x="304" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">M365 / Entra</text>
+  <rect x="554" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="568" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">okta-attack</text>
+    <text x="568" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">Okta IdP</text>
+  <rect x="817" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="831" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">cloud-iam-deep</text>
+    <text x="831" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">AWS · Azure · GCP IAM</text>
+  <rect x="1081" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1095" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">vmware-vcenter-attack</text>
+    <text x="1095" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">vCenter chains</text>
+  <rect x="1345" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1359" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">enterprise-vpn-attack</text>
+    <text x="1359" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">SSL-VPN appliances</text>
+  <rect x="1608" y="1086" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1622" y="1112" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">apk-redteam-pipeline</text>
+    <text x="1622" y="1133" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">Android</text>
+  <rect x="290" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="304" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">ios-redteam-pipeline</text>
+    <text x="304" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">iOS</text>
+  <rect x="554" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="568" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">supply-chain-attack-recon</text>
+    <text x="568" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">supply chain</text>
+  <rect x="817" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="831" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">internal-ad-methodology</text>
+    <text x="831" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">internal AD (authorized)</text>
+    <text x="1057" y="1182" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="1081" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="1095" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">adversary-emulation-planner</text>
+    <text x="1095" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">purple-team emulation</text>
+    <text x="1321" y="1182" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="1345" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1359" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">redteam-mindset</text>
+    <text x="1359" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">operator discipline</text>
+  <rect x="1608" y="1160" width="252" height="62" rx="6" fill="#0d0e15" stroke="#b18cff" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1622" y="1186" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f7f7fb" font-weight="700" text-anchor="start">mid-engagement-ir-detection</text>
+    <text x="1622" y="1207" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">SOC reaction</text>
+  <text x="960.0" y="1282" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12" fill="#5f6070" font-weight="400" text-anchor="middle" letter-spacing="2">▲ leads from recon and the knowledge base · skills auto-trigger by topic</text>
+  <rect x="40" y="1300" width="1840" height="348" fill="#4cc9f0" fill-opacity="0.045" stroke="#4cc9f0" stroke-opacity="0.35"/>
+  <rect x="60" y="1319" width="3" height="20" fill="#4cc9f0"/>
+  <text x="74" y="1334" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="14" fill="#4cc9f0" font-weight="800" text-anchor="start" letter-spacing="3">◆ LAYER 01 · METHODOLOGY, RECON + KNOWLEDGE BASE</text>
+  <text x="641.5999999999999" y="1334" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="start" letter-spacing="2">// scope · plan · enumerate · look up precedent</text>
+  <text x="1860" y="1334" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="13" fill="#5f6070" font-weight="400" text-anchor="end" letter-spacing="2">13 SKILLS · 0X01</text>
+  <rect x="60" y="1358" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="74" y="1384" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">bug-bounty</text>
+    <text x="74" y="1405" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">master orchestrator</text>
+  <rect x="424" y="1358" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="438" y="1384" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">bb-methodology</text>
+    <text x="438" y="1405" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">5-phase flow</text>
+  <rect x="788" y="1358" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="802" y="1384" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">osint-methodology</text>
+    <text x="802" y="1405" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">5-stage recon</text>
+  <rect x="1152" y="1358" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1166" y="1384" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">offensive-osint</text>
+    <text x="1166" y="1405" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">15 reference modules</text>
+  <rect x="1516" y="1358" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="1530" y="1384" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">web2-recon</text>
+    <text x="1530" y="1405" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">subdomains · hosts · crawl</text>
+  <rect x="60" y="1434" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="74" y="1460" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">bb-local-toolkit</text>
+    <text x="74" y="1481" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">local tool router</text>
+  <rect x="424" y="1434" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="438" y="1460" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">recon-scope-triage</text>
+    <text x="438" y="1481" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">scope triage</text>
+  <rect x="788" y="1434" width="344" height="62" rx="6" fill="#0d0e15" stroke="#4cc9f0" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="802" y="1460" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">regression-hunting</text>
+    <text x="802" y="1481" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">what changed since last time</text>
+  <rect x="1152" y="1434" width="344" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="1166" y="1460" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">kb-precedent-search</text>
+    <text x="1166" y="1481" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">cbh kb: precedent</text>
+    <text x="1484" y="1456" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="1516" y="1434" width="344" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="1530" y="1460" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">cve-exposure-triage</text>
+    <text x="1530" y="1481" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">CVE → KEV → exploit</text>
+    <text x="1848" y="1456" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="60" y="1510" width="344" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="74" y="1536" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">patch-diff-analysis</text>
+    <text x="74" y="1557" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">bug from its fix</text>
+    <text x="392" y="1532" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="424" y="1510" width="344" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="438" y="1536" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">whitebox-code-audit</text>
+    <text x="438" y="1557" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">source to sink</text>
+    <text x="756" y="1532" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <rect x="788" y="1510" width="344" height="62" rx="6" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.6" stroke-opacity="1"/>
+    <text x="802" y="1536" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f7f7fb" font-weight="700" text-anchor="start">audit-oss-library</text>
+    <text x="802" y="1557" font-family="-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">libraries · runtimes</text>
+    <text x="1120" y="1532" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="10.5" fill="#ffc34d" font-weight="800" text-anchor="end" letter-spacing="1.5">★ NEW</text>
+  <text x="60" y="1612" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12" fill="#ffc34d" font-weight="800" text-anchor="start" letter-spacing="2">KNOWLEDGE BASE ▸</text>
+  <text x="250" y="1612" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12.5" fill="#9a9aa8" font-weight="400" text-anchor="start">15,541 HackerOne reports · 6.5K Pentester Land write-ups · 426K CVEs · 1,825 KEV · 59.6K exploits · 14.7K nuclei templates · 3.8K Sigma rules · ATT&amp;CK · Atomic Red Team  —  cbh kb search / read / cve</text>
+  <rect x="60" y="1666" width="22" height="14" rx="3" fill="#0d0e15" stroke="#ffc34d" stroke-width="1.5"/>
+  <text x="92" y="1678" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12" fill="#ffc34d" font-weight="400" text-anchor="start" letter-spacing="1">★ NEW in 3.0 (27 skills) · ★ EXTENDED = hunt-business-logic backfill</text>
+  <text x="1860" y="1678" font-family="ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace" font-size="12" fill="#5f6070" font-weight="400" text-anchor="end" letter-spacing="1">based on Claude-BugHunter 2.1 by Sachin Sharma · MIT / CC BY 4.0</text>
 </svg>

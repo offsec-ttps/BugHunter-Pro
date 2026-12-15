@@ -104,7 +104,7 @@ CHECKS = [
       for d in ("assets", "docs/assets")
       for pattern, key, label in (
           (r"with (\d+) skills mapped to phases", "total", "desc skill count"),
-          (r"Claude-BugHunter — (\d+) skills, 6-phase workflow", "total", "title skill count"),
+          (r"BugHunter-Pro — (\d+) skills, 6-phase workflow", "total", "title skill count"),
           (r">(\d+) hunt-\* skills<", "hunt", "hunt column count"))],
     *[(f"{d}/capability-map.svg", pattern, "total", f"{d} capability-map {label}")
       for d in ("assets", "docs/assets")
