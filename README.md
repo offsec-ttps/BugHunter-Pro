@@ -29,6 +29,75 @@ Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — 
 
 ---
 
+## BugHunter-Pro 3.0 — what changed from Claude-BugHunter 2.1
+
+BugHunter-Pro is a fork of [Claude-BugHunter 2.1](https://github.com/elementalsouls/Claude-BugHunter). Everything from 2.1 is still here and works the same way. Version 3.0 **adds** skills, a knowledge-base search command and the pipeline that builds them, **extends** one existing skill, and **updates** the routing and documentation so the new skills plug into the same framework. This section lists each change; [What the `kb-skills` fork adds](#what-the-kb-skills-fork-adds) below has the detail.
+
+### At a glance
+
+| | Claude-BugHunter 2.1 (existing) | BugHunter-Pro 3.0 (now) |
+|---|---|---|
+| Skills | 85 | **112** (+27) |
+| `hunt-*` vulnerability-class skills | 58 | **75** (+17) |
+| Slash commands | 16 | 16 (unchanged) |
+| HackerOne reports cited across the skills | 654 | **1,147** (+493 not cited before) |
+| Where report evidence comes from | HackerOne Hacktivity API, live | the same, **plus** an offline knowledge base: 15,541 HackerOne reports, Pentester Land write-ups, CVE/KEV, exploits, nuclei templates, Sigma, ATT&CK, Atomic Red Team |
+| Search for precedent while hunting | — | **`cbh kb search / read / cve`** |
+| After a finding | triage and report | triage and report, **plus** remediation, fix retest, detection mapping |
+| Plugin / package name | `claude-bughunter` 2.1.0 | **`bughunter-pro` 3.0.0** |
+
+### What was already there (kept unchanged)
+
+- All 85 original skills, including the 58 `hunt-*` classes, the enterprise attack chains (M365/Entra, Okta, vCenter, SSL-VPN, cloud IAM, APK/iOS), recon and OSINT, `triage-validation`, `evidence-hygiene` and `report-writing`. Only `hunt-business-logic` and `hunt-dispatch` were edited (see below).
+- The 16 slash commands, the `cbh` CLI commands (`recon`, `classify`, `triage`, `report`, `scope`, `diff` and the rest), the engine, the Burp and HackerOne MCP integrations, and the installers.
+- The `research/reports/` pipeline (harvest, classify, coverage, draft) and the repository gates (skill lint, identifier leak guard, documentation counts, generated index and catalog).
+- Authorship, licenses (MIT for code, CC BY 4.0 for content) and the original credits.
+
+### What was added
+
+| Area | Added |
+|---|---|
+| New `hunt-*` skills (17) | `hunt-info-disclosure`, `hunt-access-control-matrix`, `hunt-app-dos`, `hunt-crlf-injection`, `hunt-email-abuse`, `hunt-prototype-pollution`, `hunt-file-processing`, `hunt-crypto-misuse`, `hunt-mobile-webview-deeplink`, `hunt-electron-desktop`, `hunt-browser-extension`, `hunt-entitlement-paywall`, `hunt-workflow-bypass`, `hunt-parser-differential`, `hunt-expression-injection`, `hunt-waf-bypass`, `hunt-django`, each with a cited pattern library in `docs/disclosed-reports/` |
+| Finding lifecycle (5) | `kb-precedent-search`, `remediation-advisor`, `fix-retest`, `detection-mapping`, `cve-exposure-triage` |
+| Research and methods (3) | `patch-diff-analysis`, `whitebox-code-audit`, `audit-oss-library` |
+| Red team, authorized only (2) | `internal-ad-methodology`, `adversary-emulation-planner` (each starts with an authorization gate and pairs every step with detections) |
+| Reference files | `skills/hunt-business-logic/references/business-logic-matrix.md`, `skills/remediation-advisor/references/fix-catalog.md`, `skills/detection-mapping/references/class-detection-matrix.md` |
+| CLI | `cbh kb index / search / read / cve` (`cbh/kb.py`) — offline SQLite FTS5 search over the knowledge base |
+| Pipeline | `research/kb/`: `harvest_kb.py` (feeds the knowledge base into the existing report pipeline), `kb_evidence.py` (evidence pack per skill), `verify_kb_citations.py` (every cited report exists and matches the class), `kb_common.py` (skill profiles) |
+| Tests | `tests/test_cbh_kb.py`, `tests/test_kb_pipeline.py` (15 tests) |
+| Docs | this section, the fork section below, `research/kb/README.md`, the build plan in `docs/superpowers/plans/` |
+
+### What was updated (existing files)
+
+| File | Change |
+|---|---|
+| `skills/hunt-business-logic/SKILL.md` and its pattern library | knowledge-base backfill: 25 → 53 cited reports, seven new patterns (client-supplied price or payee, validate-one-persist-another, rounding, rewards on unpaid states, ledgers, claims, abuse of automated thresholds) |
+| `skills/hunt-dispatch/SKILL.md` | the new web `hunt-*` skills added to the full WAPT load list |
+| `engine/skill_map.py` | new attack classes mapped to skills, a starter probe per class, Django/Struts/Confluence technology routing |
+| `engine/engine.py` | priority weights for the new classes |
+| `research/reports/classify_reports.py` | classifier rules for the new classes; the business-logic rule widened |
+| `cbh/cli.py` | registers `cbh kb`; version 3.0.0 |
+| `.claude-plugin/plugin.json`, `marketplace.json`, `pyproject.toml`, `cbh/__init__.py`, `.github/workflows/publish.yml` | renamed to `bughunter-pro`, version 3.0.0, repository links to this fork |
+| `scripts/check_doc_counts.py` | manifest description pattern follows the new wording |
+| `.gitignore` | the local knowledge-base corpus and evidence packs are never committed |
+| `README.md`, `USAGE.md`, `INSTALL.md`, `SECURITY.md`, `CHANGELOG.md`, `docs/` (credits, architecture, CLI, skills catalog, site pages), banner and diagram SVGs | skill counts (112 / 75), new skills in the inventories and decision tree, install commands for this fork, the 3.0.0 changelog entry |
+| `cbh/data/skill_index.json`, `docs/skills.md` | regenerated from the skills |
+
+In total: 56 files added and 33 existing files updated; nothing was deleted.
+
+### What was deliberately not included
+
+- **The knowledge base itself.** It is built from public sources but is not redistributed; only the pipeline that uses it ships. `cbh kb index --from <corpus>` builds your own index.
+- **Report text.** Skills describe the technique and cite the report URL; targets are genericized.
+- **Content from ARTEX and artex-oc.** Their skill lists were used as a checklist of missing topics only (both are AGPL-3.0); see the comparison below.
+- **EDR bypass and other detection-evasion content.**
+
+### Not measured yet
+
+Whether the new skills find more or better bugs has not been measured on a real target. `eval/` is where that comparison belongs.
+
+---
+
 ## What is this?
 
 `claude-bughunter` is a drop-in skill bundle for the [Claude Code skills system](https://docs.claude.com/en/docs/claude-code/skills). Install once and Claude Code stops being a chatbot and starts behaving like a senior bug-hunting researcher or red-team operator: it knows the techniques, the chain templates, the VRT mappings, the platform CVE chains, and the hygiene — and it stays in scope.
