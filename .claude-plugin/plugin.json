@@ -1,13 +1,13 @@
 {
-  "name": "claude-bughunter",
-  "description": "112-skill bug-hunting & external red-team bundle for Claude Code — 75 hunt-* web/vuln-class + framework skills, enterprise platform attack chains (M365/Entra, Okta, SharePoint, vCenter, SSL-VPN, APK/iOS), recon/OSINT, reporting & validation gates, and Burp MCP integration. Skills auto-load by topic; 16 slash commands included.",
-  "version": "2.1.0",
+  "name": "bughunter-pro",
+  "description": "BugHunter-Pro 3.0 — knowledge-base edition of Claude-BugHunter. 112-skill bug-hunting & external red-team bundle for Claude Code — 75 hunt-* web/vuln-class + framework skills, enterprise platform attack chains (M365/Entra, Okta, SharePoint, vCenter, SSL-VPN, APK/iOS), recon/OSINT, reporting & validation gates, and Burp MCP integration. Skills auto-load by topic; 16 slash commands included.",
+  "version": "3.0.0",
   "author": {
-    "name": "Sachin Sharma",
-    "url": "https://github.com/elementalsouls"
+    "name": "offsec-ttps (fork of Claude-BugHunter by Sachin Sharma)",
+    "url": "https://github.com/offsec-ttps"
   },
-  "homepage": "https://elementalsouls.github.io/Claude-BugHunter",
-  "repository": "https://github.com/elementalsouls/Claude-BugHunter",
+  "homepage": "https://github.com/offsec-ttps/BugHunter-Pro",
+  "repository": "https://github.com/offsec-ttps/BugHunter-Pro",
   "license": "MIT",
   "userConfig": {
     "hackerone_api_username": {

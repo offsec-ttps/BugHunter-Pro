@@ -1,6 +1,8 @@
 ![claude-bughunter banner](assets/banner-v2.svg)
 
-# claude-bughunter
+# BugHunter-Pro 3.0
+
+> **Knowledge-base edition** of [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) by Sachin Sharma (v2.1). Version 3.0 adds 27 skills grounded on an offline knowledge base of public disclosures, CVE/KEV, exploits and detections, plus `cbh kb`; see [what the fork adds](#what-the-kb-skills-fork-adds). MIT and CC BY 4.0 licensing and the original credits are kept.
 
 > A self-contained Claude skill bundle for bug hunting and external red-team work · **112 skills** · 16 slash commands · **681 disclosed-report patterns** (633 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
 
@@ -47,8 +49,8 @@ All triggered automatically by topic — describe what you're testing in plain E
 **Option A — install as a Claude Code plugin (recommended).** From inside Claude Code:
 
 ```text
-/plugin marketplace add elementalsouls/Claude-BugHunter
-/plugin install claude-bughunter@elementalsouls
+/plugin marketplace add offsec-ttps/BugHunter-Pro
+/plugin install bughunter-pro@bughunter-pro
 ```
 
 All 85 skills + 16 commands load namespaced under `claude-bughunter:` and update when you bump the plugin version — no files copied into `~/.claude/`.
@@ -58,8 +60,8 @@ All 85 skills + 16 commands load namespaced under `claude-bughunter:` and update
 **Option B — copy install (no plugin system / pin to a clone):**
 
 ```bash
-git clone https://github.com/elementalsouls/Claude-BugHunter.git
-cd Claude-BugHunter
+git clone https://github.com/offsec-ttps/BugHunter-Pro.git
+cd BugHunter-Pro
 ```
 
 ```bash

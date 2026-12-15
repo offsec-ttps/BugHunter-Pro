@@ -1,24 +1,24 @@
 {
-  "name": "elementalsouls",
+  "name": "bughunter-pro",
   "owner": {
-    "name": "Sachin Sharma",
-    "url": "https://github.com/elementalsouls"
+    "name": "offsec-ttps",
+    "url": "https://github.com/offsec-ttps"
   },
   "metadata": {
-    "description": "Offensive-security skill bundles for Claude Code by ElementalSoul.",
-    "version": "2.1.0"
+    "description": "BugHunter-Pro: knowledge-base edition of Claude-BugHunter (original by ElementalSoul).",
+    "version": "3.0.0"
   },
   "plugins": [
     {
-      "name": "claude-bughunter",
+      "name": "bughunter-pro",
       "source": "./",
-      "description": "112-skill bug-hunting & external red-team bundle — 75 hunt-* web/vuln-class + framework skills, enterprise platform attack chains (M365/Entra, Okta, SharePoint, vCenter, SSL-VPN, APK/iOS), recon/OSINT, reporting & validation gates, Burp MCP integration. Skills auto-load by topic; 16 slash commands.",
-      "version": "2.1.0",
+      "description": "BugHunter-Pro 3.0, knowledge-base edition of Claude-BugHunter. 112-skill bug-hunting & external red-team bundle — 75 hunt-* web/vuln-class + framework skills, enterprise platform attack chains (M365/Entra, Okta, SharePoint, vCenter, SSL-VPN, APK/iOS), recon/OSINT, reporting & validation gates, Burp MCP integration. Skills auto-load by topic; 16 slash commands.",
+      "version": "3.0.0",
       "author": {
-        "name": "Sachin Sharma",
-        "url": "https://github.com/elementalsouls"
+        "name": "offsec-ttps (fork of Claude-BugHunter by Sachin Sharma)",
+        "url": "https://github.com/offsec-ttps"
       },
-      "homepage": "https://elementalsouls.github.io/Claude-BugHunter",
+      "homepage": "https://github.com/offsec-ttps/BugHunter-Pro",
       "category": "security",
       "tags": [
         "security",

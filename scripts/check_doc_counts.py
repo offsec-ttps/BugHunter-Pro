@@ -81,10 +81,10 @@ CHECKS = [
     #     and used to drift silently because nothing checked them (banner COMMANDS
     #     stat was stale at 15 while the rest said 16). Added so a count bump that
     #     misses any of them fails CI instead of becoming a bug report. ---
-    (".claude-plugin/marketplace.json", r'"(\d+)-skill bug-hunting', "total", "marketplace.json description skill count"),
+    (".claude-plugin/marketplace.json", r'\b(\d+)-skill bug-hunting', "total", "marketplace.json description skill count"),
     (".claude-plugin/marketplace.json", r"(\d+) hunt-\* web/vuln-class", "hunt", "marketplace.json hunt count"),
     (".claude-plugin/marketplace.json", r"(\d+) slash commands", "commands", "marketplace.json command count"),
-    (".claude-plugin/plugin.json", r'"(\d+)-skill bug-hunting', "total", "plugin.json description skill count"),
+    (".claude-plugin/plugin.json", r'\b(\d+)-skill bug-hunting', "total", "plugin.json description skill count"),
     (".claude-plugin/plugin.json", r"(\d+) hunt-\* web/vuln-class", "hunt", "plugin.json hunt count"),
     (".claude-plugin/plugin.json", r"(\d+) slash commands included", "commands", "plugin.json command count"),
     ("docs/_config.yml", r"operator\. (\d+) skills,", "total", "_config.yml site-description skill count"),

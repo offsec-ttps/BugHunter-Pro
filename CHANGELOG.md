@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning is loosely [SemVer](https://semver.org/) at the bundle level.
 
-## [Unreleased]
+## [3.0.0] — BugHunter-Pro — 2026-12-15
 
 ### Added
 - **Knowledge-base grounded skills (`kb-skills`).** Nineteen skills grounded on an offline
@@ -505,6 +505,6 @@ versioning is loosely [SemVer](https://semver.org/) at the bundle level.
 - Initial public release: 51 skills + 16 slash commands, vendored foundation from
   `shuvonsec/claude-bug-bounty`, Burp MCP integration, recon pipeline.
 
-[Unreleased]: https://github.com/elementalsouls/Claude-BugHunter/compare/v2.1...HEAD
+[3.0.0]: https://github.com/offsec-ttps/BugHunter-Pro/compare/v2.1...kb-skills
 [2.1]: https://github.com/elementalsouls/Claude-BugHunter/compare/v2.0...v2.1
 [2.0]: https://github.com/elementalsouls/Claude-BugHunter/releases/tag/v2.0

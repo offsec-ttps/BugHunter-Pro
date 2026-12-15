@@ -6,15 +6,15 @@ name: Publish to PyPI
 #
 # ONE-TIME SETUP (maintainer, on PyPI — not done here):
 #   1. https://pypi.org/manage/account/publishing/ → add a "pending publisher":
-#        PyPI project name: claude-bughunter
+#        PyPI project name: bughunter-pro
 #        Owner: elementalsouls   Repo: Claude-BugHunter
 #        Workflow: publish.yml    Environment: pypi
 #   2. In this repo: Settings → Environments → create `pypi` (optionally require
 #      a reviewer so a tag can't publish without a click).
-# After that, pushing a tag like `v2.1.0` builds and publishes automatically.
+# After that, pushing a tag like `v3.0.0` builds and publishes automatically.
 #
 # RELEASE: bump the version in pyproject.toml AND cbh/__init__.py, commit, then
-#   git tag v2.1.0 && git push origin v2.1.0
+#   git tag v3.0.0 && git push origin v3.0.0
 # The build job fails closed if the tag, metadata and module versions disagree.
 # Pull requests exercise the build and wheel checks without publishing.
 
@@ -92,7 +92,7 @@ jobs:
           from cbh import __version__
 
           expected, source_index = sys.argv[1:]
-          if version("claude-bughunter") != expected or __version__ != expected:
+          if version("bughunter-pro") != expected or __version__ != expected:
               raise SystemExit("Installed wheel version does not match source version")
           index = files("cbh").joinpath("data", "skill_index.json")
           if index.read_bytes() != Path(source_index).read_bytes():
