@@ -252,6 +252,20 @@ free-text entries listed for review. For all 939, every rule round-trips through
 `engine/scope.py`, every declared asset is admitted, no subdomain of an exact host is admitted,
 every deny rule rejects its host, and re-importing is a no-op.
 
+### `cbh kb index|search|read|cve` — offline knowledge base
+
+Queries the offline knowledge base (HackerOne reports, write-ups, CVE/KEV, exploits, nuclei templates, Sigma, ATT&CK, Atomic Red Team) from a local SQLite FTS5 index. The same lookups PentAGI exposes to its agents as `kb_search`, `kb_read` and `cve_lookup`.
+
+```bash
+cbh kb index --from cyber_kb.jsonl.gz        # build ~/.cache/cbh/kb.sqlite (once; ~1 GB, ~30 s)
+cbh kb search "graphql exposes email" --kind report --limit 10
+cbh kb search "lsass dump" --kind detection
+cbh kb read 2032716                          # a HackerOne report by id or URL, or any uid
+cbh kb cve CVE-2021-44228                    # the CVE, KEV entry, then exploits, templates, detections, reports
+```
+
+Search ranks with BM25 over title, body and tags, and falls back from all terms to any term when nothing matches. `--json` prints machine-readable results for agents; `--db` or `CBH_KB_DB` sets the index path. Report text is for reading: distill and cite, never paste it into a report or skill (see `skills/kb-precedent-search`).
+
 ## Composition example — full engagement loop
 
 ```bash

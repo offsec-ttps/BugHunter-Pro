@@ -43,7 +43,12 @@ CLASS_WEIGHT = {"rce": 100, "sqli": 90, "deserialization": 88, "ssti": 88,
                 "rag-vector": 55, "shadow-api": 52, "csrf": 50, "captcha-bypass": 48,
                 "cors": 45, "open-redirect": 40, "clickjacking": 38, "secret": 35,
                 "info-leak": 30, "tls-network": 30, "html-injection": 30,
-                "exceptional-conditions": 30, "ntlm-info": 25}
+                "exceptional-conditions": 30, "ntlm-info": 25,
+                "access-control": 80, "expression-injection": 90, "file-processing": 70,
+                "electron": 70, "workflow": 62, "entitlement": 58, "prototype-pollution": 60,
+                "crypto": 60, "mobile": 60, "oss-library": 60, "email-abuse": 55,
+                "parser-differential": 55, "browser-extension": 55, "crlf": 50, "app-dos": 45,
+                "waf-bypass": 40}
 # OSINT (subdomain/asset enum) is a SEPARATE concern (Claude-OSINT) — not in the engine flow.
 # DEFAULT = recon -> rank -> map (deterministic, ~free): map the surface to the skill arsenal and
 # SHOW it. The operator focuses their effort from there. hunt/validate/report are OPT-IN (--hunt).

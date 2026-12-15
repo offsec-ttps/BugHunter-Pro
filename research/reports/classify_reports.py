@@ -25,8 +25,18 @@ SKILLS = os.path.join(os.path.dirname(os.path.dirname(HERE)), "skills")
 # (skill, regex). Order = specificity: most-specific tech/platform first.
 RULES = [
     # --- framework / platform / tech-specific (most specific) ---
+    # knowledge-base fork: platform / processing surfaces, ahead of the payload-verb classes
+    ("hunt-electron-desktop", r"electron|nodeintegration|contextisolation|shell\.openexternal|\bnw\.js\b|tauri"),
+    ("hunt-browser-extension", r"(browser|chrome|firefox|edge) (extension|add-?on)|web_accessible_resources|content script"),
+    ("hunt-mobile-webview-deeplink", r"webview|deep ?link|app ?link|universal link|exported (activity|service|provider|receiver)|"
+                             r"content provider|addjavascriptinterface|pendingintent|fileprovider|custom (url )?scheme"),
+    ("hunt-file-processing", r"imagemagick|imagetragick|ghostscript|ffmpeg|exiftool|wkhtmltopdf|(html|markdown|svg).{0,20}(to|2) ?pdf|"
+                             r"pdf (generat|render|export)|libreoffice|zip ?slip|thumbnail generat|document (convert|preview)"),
+    ("hunt-prototype-pollution", r"prototype pollution|__proto__|constructor\.prototype"),
+    ("hunt-django",          r"django|\bdrf\b|wagtail|celery flower"),
     ("hunt-nextjs",          r"next\.?js|_next/|server action|middleware auth bypass"),
     ("hunt-laravel",         r"laravel|ignition|telescope|horizon|app_debug"),
+    ("hunt-expression-injection", r"expression language|\bel injection|\bognl\b|\bmvel\b|\bjexl\b|struts|xslt|xsl injection"),
     ("hunt-springboot",      r"spring ?boot|actuator|heapdump|spring expression|spel|jolokia"),
     ("hunt-nodejs",          r"node\.?js|prototype pollution|express|lodash|child_process"),
     ("hunt-aspnet",          r"asp\.?net|viewstate|machinekey|trace\.axd|__viewstate"),
@@ -53,11 +63,18 @@ RULES = [
     ("hunt-rag-vector",      r"\brag\b|retrieval.augmented|vector (store|db|database)|embedding|"
                              r"corpus poison|knowledge base poison"),
     # --- specific vuln classes ---
+    ("hunt-crlf-injection",  r"\bcrlf\b|carriage return|response splitting|header injection|%0d%0a|log injection"),
+    ("hunt-app-dos",         r"denial of service|\bdos\b|\bredos\b|catastrophic backtracking|resource (exhaustion|consumption)|"
+                             r"zip bomb|decompression bomb|billion laughs|memory exhaustion|cpu exhaustion|infinite loop"),
+    ("audit-oss-library",    r"use.after.free|buffer (overflow|over-?read)|heap (overflow|corruption)|out.of.bounds|"
+                             r"null pointer|double free|integer (overflow|underflow)|memory corruption"),
     ("hunt-ssrf",            r"\bssrf\b|server.?side request forgery|metadata (endpoint|service)|169\.254\.169\.254"),
     ("hunt-ssti",            r"\bssti\b|template inject|jinja|twig|freemarker|\berb\b|velocity"),
     ("hunt-xxe",             r"\bxxe\b|xml external entit"),
     ("hunt-deserialization", r"deserializ|ysoserial|pickle|binaryformatter|marshal\.load|gadget chain|log4shell|\bjndi\b|phpggc|object injection"),
     ("hunt-http-smuggling",  r"request smuggl|desync|\bcl\.te\b|\bte\.cl\b|h2\.cl|h2\.te"),
+    ("hunt-parser-differential", r"parameter pollution|\bhpp\b|type juggl|homograph|unicode (normali|confusion)|"
+                             r"parser (differential|confusion)|trailing dot|duplicate (key|parameter)"),
     ("hunt-cache-poison",    r"cache poison|web cache|unkeyed (header|input)"),
     ("hunt-nosqli",          r"nosql|mongo(db)? inject|\$where|\$regex|\$ne\b|couchdb"),
     ("hunt-ldap",            r"\bldap\b inject|\bldap\b|xpath inject"),
@@ -66,6 +83,8 @@ RULES = [
     ("hunt-rce",             r"remote code execution|\brce\b|command inject|code inject|arbitrary command|shell (upload|command)"),
     ("hunt-dom",             r"dom clobber|postmessage|post.?message|service worker|dom.?based|dom xss|client.?side prototype"),
     ("hunt-xss",             r"\bxss\b|cross.?site script|stored script|reflected script|javascript inject"),
+    ("hunt-email-abuse",     r"e-?mail (template|injection|verification|confirmation)|html injection in (the )?e-?mail|"
+                             r"spoof(ed|ing)? (e-?mail|sender)|unverified e-?mail|mail(er)? header inject|smtp inject"),
     ("hunt-html-injection",  r"html inject|markup inject|content spoof"),
     ("hunt-open-redirect",   r"open redirect|unvalidated redirect"),
     ("hunt-csrf",            r"\bcsrf\b|cross.?site request forgery|samesite"),
@@ -73,9 +92,17 @@ RULES = [
     ("hunt-clickjacking",    r"clickjack|ui redress|x-frame-options|frame-ancestors"),
     ("hunt-file-upload",     r"file upload|arbitrary file (write|upload)|unrestricted upload|webshell|svg upload"),
     ("hunt-race-condition",  r"race condition|toctou|single.?packet|concurren(t|cy)|double spend"),
+    ("hunt-entitlement-paywall", r"premium (feature|account|content|plan|subscription)|paywall|subscription (bypass|for free)|"
+                             r"(plan|seat|quota|member|user|invite|folder|project) limit|free (plan|tier|trial)|trial (bypass|abuse)|pro plan"),
+    ("hunt-workflow-bypass", r"workflow|approval (step|process|bypass)|bypass\w* (the )?(review|approval|moderation)|"
+                             r"without (verif|confirm|approv)|(banned|disabled|suspended|removed|deleted|deactivated) (user|account|member|guest)s? (can|could|still)"),
     ("hunt-fintech-graphql", r"decimal precision|idempotency|double.?spend"),
-    ("hunt-business-logic",  r"business logic|logic flaw|price manipulat|coupon|negative (quantity|amount)|workflow bypass|discount stack"),
+    ("hunt-business-logic",  r"business logic|logic flaw|price (manipulat|tamper)|coupon|negative (quantity|amount)|discount stack|"
+                             r"pay(ing)? less|for free|refund|gift ?card|reward points|loyalty|cashback"),
     ("hunt-idor",            r"\bidor\b|insecure direct object|broken object level|\bbola\b|\bbfla\b|access another (user|account)|read any (user|report)|view any"),
+    ("hunt-access-control-matrix", r"privilege escalat|vertical (privilege|access)|function.level (auth|access)|"
+                             r"(read.?only|viewer|member|guest|collaborator|low.?priv\w*) (user|role)?.{0,30}(can|could|is able to)|"
+                             r"(role|permission)s? (check|bypass|not (enforced|checked))|admin (only|function|endpoint|panel)"),
     ("hunt-auth-bypass",     r"auth(entication|z)? bypass|authentication bypass|broken authentication|login bypass|access control (bypass|flaw)|privilege escalat|improper access control"),
     ("hunt-mfa-bypass",      r"\bmfa\b|2fa|two.?factor|otp bypass|totp"),
     # ato before forgot-password: an explicit "account takeover" title wins over the
@@ -93,6 +120,13 @@ RULES = [
     ("hunt-spa-api",         r"single.?page|js bundle.*api|hidden (api|backend|endpoint)"),
     ("hunt-subdomain",       r"subdomain takeover|dangling (cname|dns)|nxdomain takeover"),
     ("hunt-tls-network",     r"\bhsts\b|weak cipher|tls (misconfig|downgrade)|expired cert|\bspf\b|\bdkim\b|\bdmarc\b|email spoof"),
+    ("hunt-crypto-misuse",   r"padding oracle|weak (random|crypto|cipher|hash)|insecure random|predictable (token|id|secret|reset)|"
+                             r"\becb\b|nonce reuse|certificate (validation|verification|pinning)|timing (attack|side.channel)|"
+                             r"cleartext (transmission|storage)|hard.?coded (key|iv)"),
+    ("hunt-waf-bypass",      r"\bwaf\b|web application firewall|firewall bypass|origin ip|(filter|blacklist|denylist|sanitiz\w*) bypass"),
+    ("hunt-info-disclosure", r"information (disclosure|leak|exposure)|info leak|sensitive (data|information) (expos|disclos|leak)|"
+                             r"stack ?trace|debug (mode|page|endpoint|info)|directory listing|phpinfo|verbose error|"
+                             r"(pii|e-?mail|phone|address)(es)? (leak|disclos|expos)|heapdump|actuator"),
     ("hunt-exceptional-conditions", r"malformed input|fail open|null byte|type juggl|unexpected input|error (leak|disclos)"),
 ]
 COMPILED = [(s, re.compile(rx, re.I)) for s, rx in RULES]

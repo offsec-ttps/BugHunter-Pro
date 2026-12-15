@@ -1,8 +1,8 @@
 ---
 name: hunt-business-logic
-description: Hunting skill for business logic vulnerabilities. Built from 25 cited public bug bounty reports. Covers coupon-race-stacking (Instacart, Stripe, Reverb), negative-quantity-in-cart price tampering (Upserve, Eternal/Zomato), decimal/fraction price-field overflow (Shipt), client-side checkout amount trust on PayPal redirect (WordPress.org), price-per-unit mass-assignment (Krisp), and archived-price swap / cart-TOCTOU (Stripe). Use when hunting business logic — heavy emphasis on financial-impact-demonstrated cases.
-sources: hackerone_public, github
-report_count: 25
+description: Hunting skill for business logic vulnerabilities, built from 53 cited HackerOne reports plus Pentester Land payment write-ups out of 603 reports in the class. Covers coupon-race stacking, negative quantity and decimal price tampering, client-supplied price, amount, currency or payee, validate-one-value-persist-another, rounding and split-payment fee evasion, rewards credited on unpaid order states, ledger and wallet totals over duplicate items, claiming unowned listings or namespaces, abuse of automated thresholds (report-to-delete, rating floods), archived-price swap and cart TOCTOU. Use when hunting checkout, wallet, rewards, booking or any flow where money or ownership changes hands; heavy emphasis on demonstrated financial impact. Plan limits and paywalls live in hunt-entitlement-paywall, step skipping in hunt-workflow-bypass.
+sources: hackerone_public, github, kb_corpus
+report_count: 53
 ---
 
 ## Crown Jewel Targets
@@ -224,6 +224,26 @@ The following real, verified bug-bounty / coordinated-disclosure cases extend th
     - Payload: merchant archives an old price (e.g., $5 instead of new $50). Buyer starts checkout via the new payment-link, then mid-flow swaps `price_id` back to the archived one. Stripe charges $5; subscription provisions at the new tier
     - Root cause: payment-link validates "is active", price object validates "exists" — but the join "price.active AND price ∈ link.allowed_prices" is missing
     - Year: 2021 — Stripe Medium (per-subscription recurring loss)
+
+---
+
+## Knowledge-Base Backfill — Patterns From 603 Reports (`kb-skills`)
+
+The offline knowledge base holds 603 HackerOne reports in this class (401 labelled Business Logic Errors) and 77 write-ups tagged payment tampering or payment bypass. The first 25 citations above are mostly coupon races and negative quantities. The corpus adds seven shapes; the cited reports are in `docs/disclosed-reports/hunt-business-logic.md` and the full test matrix in `references/business-logic-matrix.md`.
+
+| Shape | What the server gets wrong | First probe |
+|---|---|---|
+| Client-supplied price, amount or payee | trusts `price`, `amount`, `currency`, payee or provider order id from the request | change one money field at a time; compare provider charge with fulfilment |
+| Validate one value, persist another | checks a looked-up object, stores the raw request field | change the raw field after a valid lookup; read back what was stored |
+| Numeric edge cases | bounds only in the UI; rounding that favours splitting | `-1`, `0`, `0.001`, `1e9`, `2147483648`; one total split into many operations |
+| One-time value used many times | credit on a state that is not "paid"; no redemption limit | find a payment method or cancel path that reaches the reward state for free |
+| Ledgers and wallets | totals over lists with duplicates; check and debit not atomic | duplicate, zero and self-referencing items; parallel requests (`hunt-race-condition`) |
+| Claiming someone else's object | ownership proof the attacker can produce | claim flows that send an OTP to a number you choose, or namespaces you can create first |
+| Features turned against users | automated thresholds count actions, not actors | report, vote and review endpoints driven from several test accounts |
+
+Neighbouring classes now have their own skills: plan limits, paywalls and seat counts in `hunt-entitlement-paywall`; step skipping, approval bypass and state after removal or ban in `hunt-workflow-bypass`; duplicate parameters, type juggling and normalization in `hunt-parser-differential`.
+
+Look up precedent before reporting: `cbh kb search "price manipulation checkout" --kind report`.
 
 ---
 

@@ -1280,6 +1280,8 @@ def main() -> int:
               cbh triage findings/idor-2026-05-15.md
               cbh report findings/idor-2026-05-15.md --platform bugcrowd --out draft.md
               cbh scope import h1:acme -o ~/Targets/acme/scope.md
+              cbh kb search "graphql batching denial of service" --kind report
+              cbh kb cve CVE-2021-44228
 
             For LLM-driven hunting with full skill context, use the slash commands
             inside Claude Code: /hunt /recon /triage /report /validate /chain /autopilot
@@ -1332,6 +1334,9 @@ def main() -> int:
                                "(or set CBH_REPORTER); omitted -> placeholder")
     p_report.add_argument("--out", help="write draft to this path (else print to stdout)")
     p_report.set_defaults(func=cmd_report)
+
+    from cbh import kb as _kb
+    _kb.add_parser(sub)
 
     p_scope = sub.add_parser("scope", help="program scope tools (import a program's scope into scope.md)")
     scope_sub = p_scope.add_subparsers(dest="scope_command", required=True)

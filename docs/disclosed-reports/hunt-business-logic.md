@@ -74,6 +74,56 @@ Additional high-signal public disclosures exemplifying the patterns above; read 
 - <https://hackerone.com/reports/783258> — $0
 - <https://hackerone.com/reports/672664> — $0
 
+### Knowledge-base backfill (`kb-skills`)
+
+Added from the offline knowledge base (603 HackerOne reports match this class: 401 labelled Business Logic Errors, plus price, coupon, wallet and checkout titles; 77 Pentester Land write-ups tagged payment tampering or payment bypass). Targets are genericized; read each report at the source.
+
+#### Client-supplied price, amount or payee
+- **Source:** price parameter changed in a cart on a merchandise store (<https://hackerone.com/reports/682344>, <https://hackerone.com/reports/17502>); on-demand video bought for $0.10 by editing the purchase request (<https://hackerone.com/reports/43602>); a gift card of any face value bought for the minimum amount (<https://hackerone.com/reports/316789>); swapping the payment-provider transaction id to pay the small pack price for a large coin pack (<https://hackerone.com/reports/1213765>, $500); an invoice "pay" form posting a client-controlled `business` (payee) field to the provider, so the invoice is marked paid while the money goes elsewhere (<https://hackerone.com/reports/219215>, $400); an incomplete fix where guests still buy a more expensive variant at the original line price through the cart (<https://hackerone.com/reports/4179257>).
+- **Pattern shape:** The server trusts a value it should look up: price, amount, currency, payee, or the provider transaction it reconciles against.
+- **Key trick:** For every payment, change one field at a time — amount, currency, `price_id`/variant, payee/merchant id, provider order id — and compare what the provider charged with what the application fulfilled.
+
+#### Validate one value, persist another
+- **Source:** a booking endpoint checks that some free slot exists inside the requested window but stores the raw start and end the client sent, allowing bookings outside availability (<https://hackerone.com/reports/3943436>); a variant change keeps the old line price (<https://hackerone.com/reports/4179257>).
+- **Pattern shape:** Validation runs on a derived or looked-up object; persistence uses the request body.
+- **Key trick:** When a response echoes a normalized value (slot, price, plan), resend the request with the raw field changed and read back what was stored.
+
+#### Numeric edge cases: negative, rounding, limits
+- **Source:** rounding errors in a series of micro-payments evading a 20% platform fee (<https://hackerone.com/reports/808975>); file sizes manipulated into negative numbers on upload (<https://hackerone.com/reports/1068301>, $500); negative buy and sell fee values on an exchange (<https://hackerone.com/reports/74147>, $250); course ratings far above the scale skewing the average (<https://hackerone.com/reports/73808>); more sides or modifiers than the item allows (<https://hackerone.com/reports/361960>, $500); several "captains" in a fantasy lineup where the UI allows one (<https://hackerone.com/reports/2067247>, $300).
+- **Pattern shape:** Bounds exist in the UI only, or arithmetic happens in a type (integer cents, float) that rounds in the attacker's favour when split.
+- **Key trick:** Try `-1`, `0`, `0.001`, `1e9`, the max of a 32-bit integer plus one, and the same total split into many small operations.
+
+#### One-time value used many times
+- **Source:** a free-shipping coupon published in a disclosed report and reusable on any number of orders (<https://hackerone.com/reports/3426839>); promotion codes enumerable for lack of rate limiting (<https://hackerone.com/reports/125200>, $3,000); loyalty points credited when an order reaches "processing", which cash-on-delivery orders reach before payment (<https://hackerone.com/reports/592803>).
+- **Pattern shape:** Credit is granted on a state that does not mean "paid", or a code has no per-account or global redemption limit.
+- **Key trick:** Map which order state triggers each reward, then find a payment method or cancellation path that reaches that state without money changing hands.
+
+#### Ledgers and wallets
+- **Source:** selling bitcoin without a server-side check on the amount, allowing withdrawal of any sum (<https://hackerone.com/reports/144526>); a wallet balance bug enabling theft from exchanges (<https://hackerone.com/reports/377592>); a reserve proof counting duplicate entries, so one output inflates the total (<https://hackerone.com/reports/3699522>); free interest earned by combining two protocol operations in a single transaction (<https://hackerone.com/reports/665798>); an order book put into an invalid state that executes trades at arbitrary prices (<https://hackerone.com/reports/321511>).
+- **Pattern shape:** A sum is computed from attacker-supplied items without deduplication, or a balance check and a debit are not one atomic operation (`hunt-race-condition`).
+- **Key trick:** Submit duplicates, zero-value and self-referencing items to any endpoint that totals a list.
+
+#### Claiming what belongs to someone else
+- **Source:** claiming an unclaimed restaurant listing by manipulating the OTP flow ($3,250, <https://hackerone.com/reports/1330529>); claiming package names in an automatic package referencer (<https://hackerone.com/reports/462503>, $1,000); claiming code-host handles through forked gists (<https://hackerone.com/reports/307675>, $1,000); monitoring and hijacking domains in bulk through a hosting feature (<https://hackerone.com/reports/312118>, $750).
+- **Pattern shape:** "Claim" or "verify ownership" checks a proof the attacker can produce (an OTP sent to a number they choose, a namespace they can create first).
+
+#### Features turned against users
+- **Source:** "report as abuse" auto-deleting any post after a fixed number of reports from attacker accounts (<https://hackerone.com/reports/411075>); unlimited fake ratings against a driver through a review endpoint (<https://hackerone.com/reports/2125049>).
+- **Pattern shape:** An automated threshold trusts the count of actions, not who performs them.
+
+#### Write-ups (Pentester Land, cited by URL)
+- Negative token amounts in a transfer credited the sender: <https://0xm5awy.medium.com/how-i-was-able-to-get-free-money-via-sending-negative-tokens-1ed2e0e710e0>
+- Price manipulation buying an item for €1 ($2,000): <https://medium.com/@muztahidultanim/how-i-was-able-to-buy-t-shirt-for-1-payment-price-manipulation-36b4d6a30034>
+- Price check bypassed with an integer overflow: <https://marxchryz.medium.com/price-manipulation-bypass-using-integer-overflow-method-36ff23ebe91d>
+- Hosting and domains bought for $0.01 ($500): <https://medium.com/@androgaming1912/got-vps-hosting-domain-only-0-01-bug-bounty-edeea1a7d5e6>
+- Rental booked for 1.00 through a payment-gateway amount field: <https://medium.com/@raghav2039/bug-bounty-how-i-booked-a-rental-house-for-just-1-00-inr-price-manipulation-in-citrus-pay-318ff6e0d8a8>
+- Reverse transaction in a financial application: <https://medium.com/@rajauzairabdullah/the-inside-story-of-finding-a-reverse-transaction-vulnerability-in-a-financial-application-d73f9cd40f6f>
+- Wallet top-up credited through response modification: <https://medium.com/@sandeepkumarsingh1902/bugbounty-adding-money-using-response-modification-334448d34251>
+- Payment completed with gateway test cards in production: <https://infosecwriteups.com/business-logic-error-bypassing-payment-with-test-cards-77c6e3c36f16>
+- Invoice flow on business pages allowing purchases for free: <https://infosecwriteups.com/hacking-facebook-invoice-how-i-couldve-bought-anything-for-free-from-facebook-business-pages-42bcfaa73ec4>
+- Product ratings manipulated through parameters ($600): <https://infosecwriteups.com/break-the-logic-playing-with-product-ratings-on-a-shopping-site-600-c9a87fb66a73>
+- Coupon logic broken on a first valid report: <https://medium.com/@ifediri/breaking-business-logic-via-coupons-the-story-of-my-1st-valid-bug-bounty-89c30ff214dc>
+
 ## Pattern Library
 
 ### Negative quantity / negative price

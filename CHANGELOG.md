@@ -6,6 +6,33 @@ versioning is loosely [SemVer](https://semver.org/) at the bundle level.
 
 ## [Unreleased]
 
+### Added
+- **Knowledge-base grounded skills (`kb-skills`).** Nineteen skills grounded on an offline
+  knowledge base of 15,541 HackerOne reports, write-ups, CVE/KEV, exploits, nuclei templates,
+  Sigma, ATT&CK and Atomic Red Team. Hunt classes: `hunt-info-disclosure`,
+  `hunt-access-control-matrix`, `hunt-app-dos`, `hunt-crlf-injection`, `hunt-email-abuse`,
+  `hunt-prototype-pollution`, `hunt-file-processing`, `hunt-crypto-misuse`,
+  `hunt-mobile-webview-deeplink`, `hunt-electron-desktop`, `hunt-browser-extension`, each with a
+  pattern library in `docs/disclosed-reports/`. Lifecycle: `kb-precedent-search`,
+  `remediation-advisor`, `fix-retest`, `detection-mapping`, `cve-exposure-triage`. Research and
+  red team: `audit-oss-library`, `internal-ad-methodology`, `adversary-emulation-planner`.
+  388 HackerOne reports cited, 328 new to the bundle.
+- **`cbh kb`** — `index`, `search`, `read` and `cve` over a local SQLite FTS5 index of the
+  knowledge base (`cbh/kb.py`). Tests: `tests/test_cbh_kb.py`.
+- **`research/kb/`** — the pipeline behind those skills: `harvest_kb.py` writes the corpus in
+  `harvest_h1.py`'s shape so `classify_reports.py`, `report_coverage.py` and `draft_patterns.py`
+  run on it; `kb_evidence.py` builds per-skill evidence packs; `verify_kb_citations.py` checks
+  every cited report exists in the corpus and matches the class. Tests: `tests/test_kb_pipeline.py`.
+- Routing: the new classes in `engine/skill_map.py` (`CLASS_SKILL`, `CLASS_PROBE`, `TECH_SKILL`),
+  `research/reports/classify_reports.py` rules, and `hunt-dispatch`'s hunt-* set.
+- **Business logic and ARTEX-gap skills (`kb-skills`, wave 6).** `hunt-business-logic` gains a
+  cited backfill (25 → 53 reports) and `references/business-logic-matrix.md`. New hunt classes:
+  `hunt-entitlement-paywall`, `hunt-workflow-bypass`, `hunt-parser-differential`,
+  `hunt-expression-injection`, `hunt-waf-bypass`, `hunt-django`; new methods:
+  `patch-diff-analysis`, `whitebox-code-audit`. Topics chosen against the ARTEX and artex-oc
+  skill lists (AGPL-3.0, no text copied). Class weights for every fork class in
+  `engine/engine.py`. The bundle now cites 1,147 HackerOne reports, 493 not cited upstream.
+
 ### Fixed
 - **`engine/memory.py`: take the vuln class from the last key field and sanitize the rollup
   host.** `_parse_key` split on the first `|`, so a `|` in the URL shifted the fields and a

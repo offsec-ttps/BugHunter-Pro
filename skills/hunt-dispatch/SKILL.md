@@ -251,6 +251,11 @@ hunt-jwt-crypto      hunt-forgot-password hunt-captcha-bypass
 hunt-shadow-api      hunt-spa-api         hunt-fintech-graphql
 hunt-clickjacking    hunt-html-injection
 hunt-rag-vector      hunt-exceptional-conditions
+hunt-info-disclosure hunt-access-control-matrix
+hunt-app-dos         hunt-crlf-injection  hunt-email-abuse
+hunt-prototype-pollution hunt-file-processing hunt-crypto-misuse
+hunt-entitlement-paywall hunt-workflow-bypass hunt-parser-differential
+hunt-expression-injection hunt-waf-bypass hunt-django
 ```
 
 report format: `report-writing` (`bugcrowd-reporting` if the target is on bugcrowd).

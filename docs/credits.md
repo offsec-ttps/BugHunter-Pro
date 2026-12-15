@@ -13,10 +13,47 @@ This is a **bundle**: skills and commands are vendored directly into `skills/` a
 | **Original / personally-curated skills** | 57 | This repo |
 | Community-contributed skills (v3) | 20 | community PRs (e.g. #7) |
 | Vendored foundation skills | 8 | shuvonsec/claude-bug-bounty (MIT) |
+| Knowledge-base grounded skills (`kb-skills`) | 27 | This repo — grounded on the offline knowledge base, see below |
 | Vendored slash commands | 12 | shuvonsec/claude-bug-bounty (MIT) |
-| **Total** | 85 skills + 16 commands | |
+| **Total** | 112 skills + 16 commands | |
 
 ---
+
+## Knowledge-base grounded skills (`kb-skills`)
+
+Twenty-seven skills were added, and `hunt-business-logic` was backfilled, from an offline knowledge base built from public sources: HackerOne disclosed reports (three overlapping public feeds, 15,541 unique reports, 8,454 with the full write-up), Pentester Land write-ups, security blogs, the CVE list with CWE, CISA KEV, Exploit-DB and PoC-in-GitHub, ProjectDiscovery nuclei templates, SigmaHQ rules, MITRE ATT&CK and Red Canary Atomic Red Team. The pipeline is in `research/kb/`; the corpus itself is not redistributed.
+
+Each skill distills techniques and cites report URLs; no report text is copied, and targets are genericized. The bundle now cites 1,147 distinct HackerOne reports, 493 of which were not cited by the upstream skills. Pentester Land write-ups are cited by their own URLs.
+
+| Skill | H1 reports cited |
+|---|---|
+| `hunt-info-disclosure` | 73 |
+| `hunt-business-logic` (backfill) | 25 → 53 |
+| `hunt-expression-injection` | 30 |
+| `hunt-workflow-bypass` | 26 |
+| `hunt-parser-differential` | 26 |
+| `hunt-waf-bypass` | 25 |
+| `hunt-django` | 24 |
+| `hunt-entitlement-paywall` | 21 |
+| `hunt-access-control-matrix` | 39 |
+| `hunt-app-dos` | 39 |
+| `hunt-crypto-misuse` | 35 |
+| `hunt-email-abuse` | 33 |
+| `hunt-file-processing` | 33 |
+| `remediation-advisor` | 33 |
+| `hunt-mobile-webview-deeplink` | 26 |
+| `fix-retest` | 24 |
+| `audit-oss-library` | 24 |
+| `hunt-crlf-injection` | 23 |
+| `hunt-electron-desktop` | 19 |
+| `hunt-browser-extension` | 16 |
+| `hunt-prototype-pollution` | 9 |
+| `detection-mapping`, `cve-exposure-triage`, `kb-precedent-search`, `internal-ad-methodology`, `adversary-emulation-planner` | grounded on ATT&CK, Sigma, Atomic Red Team, KEV and the CVE list |
+| `patch-diff-analysis`, `whitebox-code-audit` | grounded on CVE/KEV data and Pentester Land write-ups tagged security code review and patch diffing |
+
+Topic checklist: the skill lists of [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0) and [artex-oc](https://github.com/xaccefy/artex-oc) (AGPL-3.0) were used to find topics this bundle lacked. No text, payload list or structure was copied from either; the skills that cover those topics are written from the knowledge base.
+
+Data sources keep their own licenses: SigmaHQ rules (DRL 1.1), Atomic Red Team (MIT), MITRE ATT&CK (MITRE terms of use), CVE list and KEV (public), nuclei templates (MIT). Skills reference them by name and URL and do not vendor their content.
 
 ## Original work in this repo
 

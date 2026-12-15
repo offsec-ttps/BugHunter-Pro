@@ -4,11 +4,11 @@ The Claude-BugHunter bundle maps to a 6-phase workflow that supports both bug hu
 
 ## Primary view — phase-by-phase architecture
 
-85 skills mapped to 6 phases, with a 58-skill `hunt-*` sub-stack, an 8-skill enterprise-platform attack layer, integration layer, and usage decision tree. This is the main reference for "which skill do I use when?".
+112 skills mapped to 6 phases, with a 75-skill `hunt-*` sub-stack, an 8-skill enterprise-platform attack layer, integration layer, and usage decision tree. This is the main reference for "which skill do I use when?".
 
 ![architecture overview](assets/architecture-overview.svg)
 
-The "Source" column in the per-phase tables below tags each skill: **`original`** = author's work in this repo, `community` = community-contributed (v3), `vendored` = from [shuvonsec/claude-bug-bounty](https://github.com/shuvonsec/claude-bug-bounty) (MIT). Of 85 skills: 57 original, 20 community (v3), 8 vendored.
+The "Source" column in the per-phase tables below tags each skill: **`original`** = author's work in this repo, `community` = community-contributed (v3), `vendored` = from [shuvonsec/claude-bug-bounty](https://github.com/shuvonsec/claude-bug-bounty) (MIT). Of 112 skills: 57 original, 20 community (v3), 8 vendored.
 
 ## Alternate view — 3-layer capability stack
 
@@ -56,7 +56,7 @@ The 6-phase workflow expanded into a pipeline showing per-phase active skills, t
 
 | Skill | Source | Purpose |
 |---|---|---|
-| **58 `hunt-*` skills** | original + community | Per vuln class / framework, curated from disclosed H1 reports + v3 community expansion — auto-trigger by topic |
+| **75 `hunt-*` skills** | original + community | Per vuln class / framework, curated from disclosed H1 reports + v3 community expansion — auto-trigger by topic |
 | `security-arsenal` | vendored | Payload library (XSS / SSRF / SQLi / SSTI / etc.) |
 | `web3-audit` | vendored | Smart-contract audit (10 bug classes, Foundry PoC) |
 | `meme-coin-audit` | vendored | Token rug-pull detection |
@@ -187,6 +187,11 @@ Tools the skills call into during the workflow.
 | **Burp MCP** | Claude reads/replays HTTP traffic directly from Burp's proxy history. Eliminates manual paste-curl-into-chat. |
 | **`hunt` shell command** | Engagement-folder scaffold (`~/Targets/<name>/CLAUDE.md` + scope.md + findings/ + evidence/ + submissions.txt + notes.md + .gitignore). |
 | **HackerOne API** | Used externally with `public-skills-builder` to refresh `hunt-*` skill content from newly disclosed reports. |
+| **`cbh kb`** | Offline knowledge base (HackerOne reports, write-ups, CVE/KEV, exploits, nuclei, Sigma, ATT&CK, Atomic Red Team) in a local SQLite FTS5 index: `search`, `read`, `cve`. Used by `kb-precedent-search`, `cve-exposure-triage`, `remediation-advisor`, `detection-mapping` and the emulation skills; PentAGI exposes the same corpus as `kb_search`, `kb_read`, `cve_lookup`. |
+
+### After the finding — the `kb-skills` lifecycle
+
+A confirmed finding no longer ends at the report. `remediation-advisor` gives the class-level fix, `detection-mapping` the signature, application-telemetry and post-exploitation detections, and `fix-retest` the verdict and bypass checks once the vendor ships a fix. `cve-exposure-triage` turns fingerprinted versions into prioritized, safely verified exposure; `internal-ad-methodology` and `adversary-emulation-planner` carry authorized engagements past the perimeter, each step paired with a detection. These skills, and eleven new `hunt-*` classes, are grounded on the offline corpus through the pipeline in `research/kb/`.
 
 ---
 

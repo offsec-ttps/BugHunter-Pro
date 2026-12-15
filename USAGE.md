@@ -1,6 +1,6 @@
 # Claude-BugHunter — Usage Guide
 
-A practical guide to using the 85-skill Claude-BugHunter bundle for bug hunting (bounty programs, authorized pentesting, CTFs, vuln research) **and external red-team engagements** against enterprise targets. This document covers what's in the bundle, how it composes, and how to use it on a real engagement from intake through paid bounty (or final client deliverable).
+A practical guide to using the 112-skill Claude-BugHunter bundle for bug hunting (bounty programs, authorized pentesting, CTFs, vuln research) **and external red-team engagements** against enterprise targets. This document covers what's in the bundle, how it composes, and how to use it on a real engagement from intake through paid bounty (or final client deliverable).
 
 > Built and validated through authorized red-team and bug-bounty engagements — exposed four bug-bounty capability gaps and five additional gaps around platform attack chains, mid-engagement IR detection, and client-facing reporting. The final stack documented here addresses both modes.
 
@@ -45,7 +45,7 @@ mkdir -p ~/security-research && cd ~/security-research
 git clone https://github.com/elementalsouls/Claude-BugHunter.git
 cd Claude-BugHunter
 
-# 2. Install (copies 85 skills + 16 commands into Claude Code)
+# 2. Install (copies 112 skills + 16 commands into Claude Code)
 bash scripts/install.sh
 
 # 3. Reload your shell so the 'hunt' command becomes available
@@ -63,7 +63,7 @@ cd "$HOME\security-research"
 git clone https://github.com/elementalsouls/Claude-BugHunter.git
 cd Claude-BugHunter
 
-# 2. Install (copies 85 skills + 16 commands into Claude Code)
+# 2. Install (copies 112 skills + 16 commands into Claude Code)
 pwsh ./scripts/install.ps1
 
 # 3. Reload your profile so the 'hunt' command becomes available
@@ -159,7 +159,7 @@ The stack maps to a 6-phase bug-bounty workflow. Each phase has its own skill se
 |---|---|---|
 | **1. Scope** | Reading program rules, deciding what's in/out, scaffolding the engagement folder | `bug-bounty`, `bb-methodology`, `osint-methodology` + `hunt <target>` shell command |
 | **2. Recon** | Asset discovery, subdomain enum, endpoint mapping, secret hunting | `offensive-osint`, `web2-recon`, `bb-local-toolkit` |
-| **3. Hunt** | Active testing for bugs in specific vuln classes | 58 `hunt-*` skills + 7 enterprise-platform skills (M365/Okta/cloud-IAM/vCenter/VPN/SharePoint/APK) + `security-arsenal` |
+| **3. Hunt** | Active testing for bugs in specific vuln classes | 75 `hunt-*` skills + 7 enterprise-platform skills (M365/Okta/cloud-IAM/vCenter/VPN/SharePoint/APK) + `security-arsenal` |
 | **4. Validate** | Decide whether a lead is actually a reportable bug | `triage-validation` (7-Question Gate) via `/triage` or `/validate` |
 | **5. Capture** | PoC screenshots, HAR files, evidence redaction | `evidence-hygiene` |
 | **6. Report** | Draft and submit | `report-writing`, `bugcrowd-reporting` |
@@ -168,7 +168,7 @@ See [docs/architecture.md](docs/architecture.md) for a more detailed breakdown.
 
 ---
 
-## 2. Skill inventory (85 skills total)
+## 2. Skill inventory (112 skills total)
 
 ### Workflow skills — the spine of any engagement
 
@@ -186,7 +186,7 @@ See [docs/architecture.md](docs/architecture.md) for a more detailed breakdown.
 | `web2-recon` | Subdomain enumeration, host discovery, URL crawling | "find all subdomains of X" |
 | `bb-local-toolkit` | Router for local cloned bug-bounty repos | "which tool for X", refers to local stack |
 
-### Hunt — 58 per-class web skills
+### Hunt — 75 per-class web skills
 
 Each focuses on one vulnerability class with detection patterns, payloads, bypass tables, and chain opportunities drawn from disclosed bug-bounty reports.
 
@@ -204,7 +204,7 @@ Each focuses on one vulnerability class with detection patterns, payloads, bypas
 | `hunt-saml` | SAML / SSO attacks (XSW, signature stripping) |
 | `hunt-ato` | 9 paths to account takeover |
 | `hunt-mfa-bypass` | 7 MFA / 2FA bypass patterns |
-| `hunt-business-logic` | Logic flaws (race-condition double-spend, coupon abuse) |
+| `hunt-business-logic` | Money and ownership logic: price/amount/payee tampering, rounding, rewards on unpaid states, ledgers, claims, coupon abuse (test matrix in `references/`) |
 | `hunt-race-condition` | Concurrency bugs (TOCTOU, parallel-request exploits) |
 | `hunt-cache-poison` | Web cache poisoning + cache deception |
 | `hunt-http-smuggling` | CL.TE / TE.CL / H2.CL request smuggling |
@@ -220,6 +220,23 @@ Each focuses on one vulnerability class with detection patterns, payloads, bypas
 | `hunt-ntlm-info` | NTLM Type-2 anonymous AD topology disclosure |
 | `hunt-misc` | Catch-all for less-common classes |
 | `hunt-fintech-graphql` | Money-movement GraphQL mutations, ledger IDOR, decimal-precision abuse, idempotency-key bypass |
+| `hunt-info-disclosure` | APIs returning hidden fields, lookup oracles, exports, secrets in CI/repos, memory disclosure, side channels, token egress |
+| `hunt-access-control-matrix` | Role × action matrix, self-escalation, revocation gaps, copy/import paths, policy and plan-gate bypass |
+| `hunt-app-dos` | Single-request asymmetric DoS: ReDoS, nesting, rendering expansion, CPDoS, persistent per-user denial |
+| `hunt-crlf-injection` | Response splitting, header injection to fixation/XSS, SMTP and client-library protocol smuggling |
+| `hunt-email-abuse` | Unverified email reaching trust (OAuth, SSO, auto-join), verification bypass, template injection, spoofing |
+| `hunt-prototype-pollution` | Client- and server-side JavaScript pollution sources and gadgets |
+| `hunt-file-processing` | ImageMagick/ExifTool/FFmpeg/PDF renderers, XML formats, Zip Slip, CSV injection |
+| `hunt-crypto-misuse` | Predictable tokens, framework secrets, padding oracles, signature scope, certificate validation |
+| `hunt-mobile-webview-deeplink` | Deep links to authenticated WebViews, JS bridges, exported components, file theft |
+| `hunt-electron-desktop` | HTML injection to RCE in desktop clients, preload/IPC, openExternal and URL schemes |
+| `hunt-browser-extension` | Page-callable extension messaging, content-script UXSS, web-accessible resources |
+| `hunt-entitlement-paywall` | Plan-gated features from a free account, seat/quota limits, trials, premium content and licences |
+| `hunt-workflow-bypass` | Approval and verification steps skipped, re-auth prompts, access after ban, removal or deletion |
+| `hunt-parser-differential` | Parameter pollution, type juggling, Unicode/case/trailing-dot normalization, null bytes, duplicate keys |
+| `hunt-expression-injection` | EL, OGNL, SpEL, MVEL, JEXL, Groovy, Log4j JNDI lookups, XSLT |
+| `hunt-waf-bypass` | Getting a confirmed payload past a WAF or sanitizer; origin routes; never the finding alone |
+| `hunt-django` | DEBUG pages, SECRET_KEY, admin/Flower, DRF permissions and serializers, ORM leaks |
 
 Plus `hunt-dispatch` — the meta-router that the `/hunt` slash command uses to pick Red Team vs WAPT mode and load the right skill set.
 
@@ -253,6 +270,23 @@ Required for external red-team work where targets are full enterprise estates ra
 | `security-arsenal` | XSS / SSRF / SQLi / SSTI / IDOR / SAML payload library |
 | `web3-audit` | Smart-contract audit (10 bug classes, Foundry PoC template) |
 | `meme-coin-audit` | Token rug-pull detection |
+
+### Knowledge base and lifecycle — after the finding (`kb-skills`)
+
+Grounded on an offline knowledge base (HackerOne reports, CVE/KEV, exploits, nuclei, Sigma, ATT&CK, Atomic Red Team) queried with `cbh kb`. See `research/kb/README.md`.
+
+| Skill | Purpose |
+|---|---|
+| `kb-precedent-search` | Find disclosed precedent, CVEs, exploits and detections for what you are looking at |
+| `remediation-advisor` | Fix the class, not the payload: root cause, framework idioms, wrong-fix red flags |
+| `fix-retest` | Verify a fix and hunt its bypasses; verdicts Fixed / Partially fixed / Not fixed |
+| `detection-mapping` | Signatures, application telemetry and post-exploitation detections per finding |
+| `cve-exposure-triage` | Fingerprint → CVE → KEV/exploit/template → prioritized, safely verified exposure |
+| `patch-diff-analysis` | Recover a bug from its fix: diff, root cause, entry point, safe check, siblings and incomplete fixes |
+| `whitebox-code-audit` | Source review from input to sink, per-language sink catalogue, authorization per route, variant analysis |
+| `audit-oss-library` | Auditing upstream libraries and runtimes; maintainer-grade reports |
+| `internal-ad-methodology` | Authorized internal AD assessments, each phase paired with detections |
+| `adversary-emulation-planner` | Authorized emulation and purple-team plans from threat intel and Atomic tests |
 
 ### Validate — the gate before reporting
 
@@ -299,6 +333,11 @@ Required for external red-team work where targets are full enterprise estates ra
 | "Which tool from my local stack does X?" | `bb-local-toolkit` |
 | "I'm hunting [vuln class]" | `hunt-<class>` (auto-triggers on class mention) |
 | "What's the payload that bypasses [filter]?" | `security-arsenal` |
+| "My payload is blocked by a WAF" | `hunt-waf-bypass` (then the class skill for the bug behind it) |
+| "Free plan, paid plan, seats, trials" | `hunt-entitlement-paywall` |
+| "Can I skip a step / does removal really revoke access?" | `hunt-workflow-bypass` |
+| "There is a CVE with a patch but no PoC" | `patch-diff-analysis` |
+| "I have the source code" | `whitebox-code-audit` |
 | "Smart-contract audit for [protocol]" | `web3-audit` (or `meme-coin-audit` for tokens) |
 | "I think I found a bug — should I report it?" | Run `/triage` (decides PASS / KILL / DOWNGRADE / CHAIN-REQUIRED) |
 | "About to take a screenshot of my PoC" | Read `evidence-hygiene` first (cookie + PII redaction) |
@@ -307,6 +346,13 @@ Required for external red-team work where targets are full enterprise estates ra
 | "Triager closed as OOS" | `bugcrowd-reporting` §4 OOS rebuttal templates |
 | "Triager downgraded my severity" | `bugcrowd-reporting` §3 severity-request paragraph |
 | "I have linked findings — how to chain?" | `bugcrowd-reporting` §5 chain cross-reference patterns |
+| "Has anyone reported this before? Is there a CVE / exploit / detection?" | `kb-precedent-search` (`cbh kb search`, `cbh kb cve`) |
+| "Which of these software versions actually matter?" | `cve-exposure-triage` |
+| "How should they fix it?" | `remediation-advisor` |
+| "They say it's fixed — is it?" | `fix-retest` |
+| "How would the blue team catch this?" | `detection-mapping` |
+| "Internal network / AD engagement" | `internal-ad-methodology` (authorized engagements only) |
+| "Plan a purple-team exercise" | `adversary-emulation-planner` |
 | "Need to refresh hunt-* skills with newer disclosed reports" | Run `public-skills-builder` (requires Anthropic + H1 API keys) |
 
 ---
@@ -398,7 +444,7 @@ Cross-reference this UUID in any chained submissions you file later.
 If another pentester wants to replicate this stack, the install steps are in [INSTALL.md](INSTALL.md). The short version:
 
 1. Clone this repo
-2. Run the installer — `bash scripts/install.sh` (macOS/Linux) or `pwsh ./scripts/install.ps1` (Windows) — installs all 85 skills, 16 commands, and the `hunt` scaffold in one step (use `--all` / `-All` or `--antigravity` / `-AntiGravity` for other harnesses like Google AntiGravity, Codex, or Hermes)
+2. Run the installer — `bash scripts/install.sh` (macOS/Linux) or `pwsh ./scripts/install.ps1` (Windows) — installs all 112 skills, 16 commands, and the `hunt` scaffold in one step (use `--all` / `-All` or `--antigravity` / `-AntiGravity` for other harnesses like Google AntiGravity, Codex, or Hermes)
 3. Set up Burp MCP (BApp Store extension + `claude mcp add burp ...`)
 4. (Optional) Refresh upstream snapshots via `./scripts/install-community-skills.sh` (macOS/Linux) or `pwsh ./scripts/install-community-skills.ps1` (Windows)
 5. (Optional) Set up the skill regenerator with Anthropic + H1 API keys

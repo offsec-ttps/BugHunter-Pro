@@ -2,7 +2,7 @@
 
 # claude-bughunter
 
-> A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (633 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
+> A self-contained Claude skill bundle for bug hunting and external red-team work · **112 skills** · 16 slash commands · **681 disclosed-report patterns** (633 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).
 
 Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research.
 
@@ -34,7 +34,7 @@ Built by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — 
 Four layers stack:
 
 - **Think** — `bb-methodology` + `redteam-mindset`: the 5-phase non-linear workflow, critical-thinking framework, and red-team operator discipline.
-- **Hunt webapps** — 58 `hunt-*` skills curated from 681 disclosed HackerOne reports: per-class detection patterns, payloads, bypass tables, and chain templates.
+- **Hunt webapps** — 75 `hunt-*` skills curated from 681 disclosed HackerOne reports: per-class detection patterns, payloads, bypass tables, and chain templates.
 - **Hit the perimeter** — enterprise platform chains (M365/Entra, Okta, vCenter, SSL-VPN appliances, SharePoint, cloud IAM): current 2024–2026 CVE chains + post-credential escalation.
 - **Ship it** — `triage-validation` + reporting + `evidence-hygiene`: the 7-Question Gate, VRT-aware severity, OOS rebuttals, PII redaction, and red-team deliverables.
 
@@ -74,7 +74,7 @@ Both copy the skills + commands into `~/.claude/` (macOS/Linux) or `%USERPROFILE
 
 **What each install path gives you:**
 
-| Path | 85 skills + 16 slash commands | `cbh` CLI | `hunt` scaffolder |
+| Path | 112 skills + 16 slash commands | `cbh` CLI | `hunt` scaffolder |
 |---|---|---|---|
 | **A — plugin** | ✅ namespaced under `claude-bughunter:` | ➕ separate `pipx install` | ❌ clone-only |
 | **B — copy install** | ✅ copied into `~/.claude/` | ✅ from the clone | ✅ from the clone |
@@ -176,17 +176,83 @@ If you're running an internal red team that includes domain-takeover chains via 
 
 ## What's inside
 
-**85 skills**, auto-loaded by topic — no invocation by name. Coverage across the external attack surface:
+**112 skills**, auto-loaded by topic — no invocation by name. Coverage across the external attack surface:
 
 | Category | # | Examples |
 |---|---|---|
-| Hunt — web app vuln classes | 58 | XSS, SQLi, SSRF, IDOR, LFI, SSTI, XXE, CSRF, CORS, open-redirect, SharePoint, ASP.NET/NTLM |
+| Hunt — web app vuln classes | 75 | XSS, SQLi, SSRF, IDOR, LFI, SSTI, XXE, CSRF, CORS, open-redirect, SharePoint, ASP.NET/NTLM, business logic, entitlement/paywall, workflow bypass, parser differentials, expression injection, WAF bypass, Django, info disclosure, access-control matrix, app DoS, CRLF, email, prototype pollution, file processing, crypto, mobile, Electron, extensions |
 | Enterprise platform attack ★ | 10 | M365/Entra, Okta, cloud-IAM-deep, vCenter, enterprise VPN, APK/iOS red-team pipelines, supply-chain recon |
 | Reporting & validation | 7 | triage-validation, evidence-hygiene, report-writing, bugcrowd-reporting |
 | Recon & OSINT | 5 | web2-recon, offensive-osint, osint-methodology, recon-scope-triage |
 | Methodology & mindset | 5 | bb-methodology, bug-bounty, redteam-mindset, bb-local-toolkit |
+| Knowledge base & finding lifecycle ★ | 10 | kb-precedent-search, remediation-advisor, fix-retest, detection-mapping, cve-exposure-triage, patch-diff-analysis, whitebox-code-audit, audit-oss-library, internal-ad-methodology, adversary-emulation-planner |
 
 Full searchable catalog → **[docs/skills.md](docs/skills.md)**. Also ships **16 slash commands** (`/hunt`, `/recon`, `/report`, …) and a deterministic **engagement engine** (`engine/`) that maps a target's attack surface and routes each finding to the skill that handles it.
+
+## What the `kb-skills` fork adds
+
+This fork grounds 27 new skills, and a backfill of `hunt-business-logic`, on an **offline knowledge base** instead of the live HackerOne site, and adds `cbh kb` to query that knowledge base at run time. The upstream skills are unchanged except `hunt-business-logic`, which gains a cited backfill section and a test matrix; the new ones follow the same format, frontmatter, citation and leak-guard rules, and are routed by the same engine.
+
+**The knowledge base** (built from public sources, not redistributed): 15,541 unique HackerOne disclosed reports (8,454 with the full write-up), 6,527 Pentester Land write-ups, 7,165 blog and CTF write-ups, 425,944 CVEs with CWE, 1,825 CISA KEV entries, 59,618 exploits, 14,728 nuclei templates, 3,806 Sigma rules, 1,950 Atomic Red Team tests and MITRE ATT&CK.
+
+| | Upstream | This fork |
+|---|---|---|
+| Skills | 85 (58 `hunt-*`) | **112 (75 `hunt-*`)** |
+| Disclosed reports behind the skills | 654 individually cited | **1,147 cited (+493 new)**, selected from 15,541, plus Pentester Land write-ups by URL |
+| Report source | HackerOne Hacktivity API, live | Offline corpus: three HackerOne feeds + Pentester Land, reproducible |
+| After the finding | Triage and report | **+ remediation, fix retest, detection mapping** |
+| Version-driven risk | Per-platform CVE chains in some skills | **`cve-exposure-triage`**: fingerprint → CVE → KEV / exploit / nuclei → priority |
+| Precedent at run time | — | **`cbh kb search / read / cve`** (SQLite FTS5, offline) |
+| Classes with no or thin coverage upstream | — | business logic beyond coupons (603 reports in class; 25 cited upstream → 53), entitlement and paywall, workflow and revocation, parser differentials, expression injection (OGNL, SpEL, JNDI, XSLT), WAF bypass, Django, info disclosure (2,049 reports in class), vertical access control (1,502), app DoS, CRLF, email trust, prototype pollution, file processing, application crypto, mobile WebView/deep links, Electron, browser extensions |
+| Beyond web | Enterprise perimeter | **+ OSS library audit, white-box code audit, patch diffing, internal AD methodology, adversary emulation** (authorized engagements) |
+| Defender output | — | Sigma / ATT&CK / Atomic mapping for every finding (`detection-mapping`) |
+
+### Business logic: what changed
+
+Upstream `hunt-business-logic` cites 25 reports, mostly coupon races and negative quantities. The knowledge base holds 603 HackerOne reports in the class (401 labelled Business Logic Errors) and 77 write-ups tagged payment tampering or bypass. The fork splits the class three ways:
+
+| Skill | Covers | Cited |
+|---|---|---|
+| `hunt-business-logic` (backfilled) | client-supplied price, amount, currency or payee; validate one value and persist another; rounding and split payments; rewards on unpaid states; ledger totals over duplicates; claiming unowned listings or namespaces; abuse of automated thresholds. New `references/business-logic-matrix.md` test matrix | 25 → 53 |
+| `hunt-entitlement-paywall` | plan-gated features reachable from a free account, seat and quota limits enforced at the wrong moment, trials and retention offers, premium content and licence services | 21 |
+| `hunt-workflow-bypass` | approval and review steps, verification enforced by screens only, re-authentication prompts, and state that does not end after a ban, removal or deletion | 26 |
+
+### Compared with ARTEX and artex-oc
+
+[ARTEX](https://github.com/BaaRai/ARTEX) is a self-hosted agent platform (Go server, sandboxed runners, egress guard) whose 15 scenario skills drive its own toolchain; [artex-oc](https://github.com/xaccefy/artex-oc) ports those skills to OpenCode and adds 81 web-testing manuals taken from a third repository. Both are AGPL-3.0, and artex-oc's web manuals come from a repository with no license, so **no text was copied from either**: their skill lists were used as a checklist of topics, and every new skill here is written from the knowledge base and cites public reports.
+
+| Their skill | Here |
+|---|---|
+| business-logic manuals | `hunt-business-logic` (backfilled), `hunt-entitlement-paywall`, `hunt-workflow-bypass` |
+| HTTP parameter pollution, type juggling, Java char-narrowing ("ghost bits") | `hunt-parser-differential` |
+| expression language, JNDI, XSLT injection, Java web frameworks | `hunt-expression-injection` (with `hunt-springboot`, `hunt-deserialization`) |
+| WAF bypass techniques | `hunt-waf-bypass` |
+| Django / DRF pentest | `hunt-django` |
+| patch-diff | `patch-diff-analysis` |
+| codeaudit, third-party code review, SAST | `whitebox-code-audit` (with `audit-oss-library`) |
+| 401/403 bypass, CSP bypass, dangling markup, DNS rebinding, cache deception, HTTP/2, smuggling, CRLF, email header injection, prototype pollution, source-code management leaks, SSO/SAML/OAuth, GraphQL, WebSocket, LLM prompt injection | already covered by upstream or earlier fork skills (`hunt-auth-bypass`, `hunt-xss`, `hunt-html-injection`, `hunt-ssrf`, `hunt-cache-poison`, `hunt-http-smuggling`, `hunt-crlf-injection`, `hunt-email-abuse`, `hunt-prototype-pollution`, `hunt-source-leak`, …) |
+| finding evidence, Android surface, API and SPA recon | `evidence-hygiene`, `apk-redteam-pipeline`, `hunt-mobile-webview-deeplink`, `hunt-shadow-api`, `hunt-spa-api`, `web2-recon` |
+| bbot, nuclei, ScopeSentry, Playwright, Ghidra, rea wrappers | not ported: they drive ARTEX's own services; `bb-local-toolkit` and `security-arsenal` cover the tools generically |
+| login-crypto replication, authenticated-session acquisition | not ported yet |
+| EDR bypass | intentionally not included |
+
+What this fork has that they do not: cited public reports behind every hunt skill, the offline knowledge base and `cbh kb`, the remediation / retest / detection lifecycle, and the engine routing and gates (lint, leak guard, doc counts, citation check) that keep the skills consistent.
+
+New skills: `hunt-info-disclosure`, `hunt-access-control-matrix`, `hunt-app-dos`, `hunt-crlf-injection`, `hunt-email-abuse`, `hunt-prototype-pollution`, `hunt-file-processing`, `hunt-crypto-misuse`, `hunt-mobile-webview-deeplink`, `hunt-electron-desktop`, `hunt-browser-extension`, `hunt-entitlement-paywall`, `hunt-workflow-bypass`, `hunt-parser-differential`, `hunt-expression-injection`, `hunt-waf-bypass`, `hunt-django`, `kb-precedent-search`, `remediation-advisor`, `fix-retest`, `detection-mapping`, `cve-exposure-triage`, `patch-diff-analysis`, `whitebox-code-audit`, `audit-oss-library`, `internal-ad-methodology`, `adversary-emulation-planner`.
+
+How they were built — the same COLLECT → CLASSIFY → COVERAGE → DRAFT → CURATE → VERIFY loop as `research/reports/`, fed from the knowledge base:
+
+```bash
+python3 research/kb/harvest_kb.py --kb cyber_kb.jsonl.gz      # corpus → research/reports/raw/kb/ (harvest_h1 shape)
+python3 research/reports/report_coverage.py                   # gaps per class
+python3 research/kb/kb_evidence.py --skill hunt-app-dos       # evidence pack: reports, fixes, CVE×KEV, Sigma, Atomic
+python3 research/kb/verify_kb_citations.py                    # every cited report exists and matches the class
+cbh kb index --from cyber_kb.jsonl.gz && cbh kb search "graphql exposes email" --kind report
+```
+
+The skills are plain Agent Skills (`SKILL.md` + `references/`) and load in any harness that reads them — Claude Code, OpenCode and the others in [docs/multi-harness.md](docs/multi-harness.md). Agents without a shell can use the same knowledge base through PentAGI's `kb_search`, `kb_read` and `cve_lookup` tools. As with the upstream skills, the effect on real hunting has not been measured yet; `eval/` is the place to do it.
+
+Details: [research/kb/README.md](research/kb/README.md) · [docs/credits.md](docs/credits.md#knowledge-base-grounded-skills-kb-skills) · [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -319,7 +385,7 @@ Operational tradecraft accumulated across bug-bounty engagements and authorized 
 
 **Sister project:** [Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT) — paired skills for the recon phase that this bundle picks up after. Its two recon skills (`offensive-osint`, `osint-methodology`) are **canonically maintained here** and re-exported there, so the two are byte-identical. **Installing both is safe:** each bundle's installer (`install.sh` on macOS/Linux, `install.ps1` on Windows) records a manifest, the script skips re-copying an identical skill, and `--uninstall` keeps any skill the other bundle still owns — uninstalling one never breaks the other.
 
-**Vendored foundation:** [shuvonsec/claude-bug-bounty](https://github.com/shuvonsec/claude-bug-bounty) — methodology, validation, reporting, payload library (8 of 85 skills + 16 slash commands)
+**Vendored foundation:** [shuvonsec/claude-bug-bounty](https://github.com/shuvonsec/claude-bug-bounty) — methodology, validation, reporting, payload library (8 of 112 skills + 16 slash commands)
 
 **Generator tool used (not vendored):** [shuvonsec/public-skills-builder](https://github.com/shuvonsec/public-skills-builder) — used to scaffold per-class skills from H1 disclosed reports
 
