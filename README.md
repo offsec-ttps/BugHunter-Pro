@@ -1,4 +1,4 @@
-![claude-bughunter banner](assets/banner-v2.svg)
+![BugHunter-Pro banner](assets/banner-v2.svg)
 
 # BugHunter-Pro 3.0
 

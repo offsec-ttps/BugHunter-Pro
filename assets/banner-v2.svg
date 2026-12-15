@@ -1,21 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" width="1920" height="800" role="img" aria-label="Claude-BugHunter - cross-harness Agent Skills for bug hunting and external red-team work">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" width="1920" height="800" role="img" aria-label="BugHunter-Pro 3.0 - knowledge-base edition of Claude-BugHunter: Agent Skills for bug hunting and red-team work">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#08080d"/>
-      <stop offset="58%" stop-color="#101018"/>
-      <stop offset="100%" stop-color="#0c1117"/>
+      <stop offset="0%" stop-color="#07070c"/>
+      <stop offset="55%" stop-color="#0f0f17"/>
+      <stop offset="100%" stop-color="#0b1016"/>
     </linearGradient>
-    <radialGradient id="hot" cx="20%" cy="28%" r="46%">
-      <stop offset="0%" stop-color="#ff2d4f" stop-opacity="0.26"/>
-      <stop offset="58%" stop-color="#ff2d4f" stop-opacity="0.06"/>
+    <radialGradient id="hot" cx="18%" cy="30%" r="44%">
+      <stop offset="0%" stop-color="#ff2d4f" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ff2d4f" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#ff2d4f" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cool" cx="82%" cy="18%" r="42%">
+    <radialGradient id="gold" cx="56%" cy="26%" r="34%">
+      <stop offset="0%" stop-color="#ffc34d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffc34d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="88%" cy="16%" r="40%">
       <stop offset="0%" stop-color="#4cc9f0" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#4cc9f0" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="proText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08a"/>
+      <stop offset="100%" stop-color="#f6a623"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2d4f"/>
+      <stop offset="100%" stop-color="#ffc34d"/>
+    </linearGradient>
     <pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M60 0H0V60" fill="none" stroke="#202230" stroke-width="0.7" opacity="0.5"/>
+      <path d="M60 0H0V60" fill="none" stroke="#1f2130" stroke-width="0.7" opacity="0.5"/>
     </pattern>
     <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="4" result="blur"/>
@@ -28,127 +40,132 @@
       .dim{fill:#5f6070}
       .white{fill:#f7f7fb}
       .red{fill:#ff2d4f}
+      .gold{fill:#ffc34d}
       .cyan{fill:#4cc9f0}
-      .amber{fill:#f6b44b}
     </style>
   </defs>
 
   <rect width="1920" height="800" fill="url(#bg)"/>
   <rect width="1920" height="800" fill="url(#grid)"/>
   <rect width="1920" height="800" fill="url(#hot)"/>
+  <rect width="1920" height="800" fill="url(#gold)"/>
   <rect width="1920" height="800" fill="url(#cool)"/>
 
   <!-- meta row -->
   <g class="mono" font-size="12" letter-spacing="2.2">
-    <text x="80" y="52" class="dim">CLAUDE-BUGHUNTER / MAIN / CROSS-HARNESS AGENT SKILLS</text>
-    <text x="1840" y="52" text-anchor="end" class="muted">github.com/elementalsouls/Claude-BugHunter</text>
+    <text x="80" y="52" class="dim">BUGHUNTER-PRO / MAIN / KNOWLEDGE-BASE EDITION / v3.0.0</text>
+    <text x="1840" y="52" text-anchor="end" class="muted">github.com/offsec-ttps/BugHunter-Pro</text>
   </g>
   <line x1="80" y1="72" x2="1840" y2="72" stroke="#1d1f2b"/>
 
-  <!-- logo mark : reticle + bug, 150px -->
+  <!-- logo mark : gold reticle + red bug, 150px -->
   <g transform="translate(80 172) scale(1.5)" filter="url(#glow)">
-    <g>
-  <circle cx="50" cy="50" r="42" fill="none" stroke="#ff2d4f" stroke-width="2.5"/>
-  <circle cx="50" cy="50" r="31" fill="none" stroke="#ff2d4f" stroke-width="1" opacity="0.35" stroke-dasharray="3 5"/>
-  <g stroke="#ff2d4f" stroke-width="3" stroke-linecap="round">
-    <line x1="50" y1="1" x2="50" y2="15"/>
-    <line x1="50" y1="85" x2="50" y2="99"/>
-    <line x1="1" y1="50" x2="15" y2="50"/>
-    <line x1="85" y1="50" x2="99" y2="50"/>
-  </g>
-  <g fill="#ff2d4f" stroke="#ff2d4f" stroke-linecap="round">
-    <circle cx="50" cy="36" r="6.5" stroke="none"/>
-    <ellipse cx="50" cy="55" rx="11" ry="15" stroke="none"/>
-    <g fill="none" stroke-width="2.5">
-      <path d="M45 31 L39.5 24"/><path d="M55 31 L60.5 24"/>
-      <path d="M39.5 47 L28 42"/><path d="M60.5 47 L72 42"/>
-      <path d="M39 55 L26.5 55"/><path d="M61 55 L73.5 55"/>
-      <path d="M40.5 63 L30 69.5"/><path d="M59.5 63 L70 69.5"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#ffc34d" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#ffc34d" stroke-width="1" opacity="0.4" stroke-dasharray="3 5"/>
+    <g stroke="#ffc34d" stroke-width="3" stroke-linecap="round">
+      <line x1="50" y1="1" x2="50" y2="15"/>
+      <line x1="50" y1="85" x2="50" y2="99"/>
+      <line x1="1" y1="50" x2="15" y2="50"/>
+      <line x1="85" y1="50" x2="99" y2="50"/>
     </g>
-  </g>
-  <line x1="50" y1="42" x2="50" y2="68" stroke="#0a0a10" stroke-width="1.6"/>
-</g>
+    <g fill="#ff2d4f" stroke="#ff2d4f" stroke-linecap="round">
+      <circle cx="50" cy="36" r="6.5" stroke="none"/>
+      <ellipse cx="50" cy="55" rx="11" ry="15" stroke="none"/>
+      <g fill="none" stroke-width="2.5">
+        <path d="M45 31 L39.5 24"/><path d="M55 31 L60.5 24"/>
+        <path d="M39.5 47 L28 42"/><path d="M60.5 47 L72 42"/>
+        <path d="M39 55 L26.5 55"/><path d="M61 55 L73.5 55"/>
+        <path d="M40.5 63 L30 69.5"/><path d="M59.5 63 L70 69.5"/>
+      </g>
+    </g>
+    <line x1="50" y1="42" x2="50" y2="68" stroke="#0a0a10" stroke-width="1.6"/>
   </g>
 
   <!-- title lockup -->
   <g class="sans" font-weight="800">
-    <text x="290" y="262" font-size="116" letter-spacing="-2" class="white" textLength="380" lengthAdjust="spacingAndGlyphs">claude</text>
-    <text x="716" y="262" font-size="116" font-weight="300" class="dim">/</text>
-    <text x="782" y="262" font-size="116" letter-spacing="-2" class="red" filter="url(#glow)" textLength="580" lengthAdjust="spacingAndGlyphs">bughunter</text>
+    <text x="290" y="262" font-size="116" letter-spacing="-2" class="white" textLength="560" lengthAdjust="spacingAndGlyphs">bughunter</text>
+    <text x="874" y="262" font-size="116" font-weight="300" class="dim">/</text>
+    <text x="940" y="262" font-size="116" letter-spacing="-2" fill="url(#proText)" filter="url(#glow)" textLength="210" lengthAdjust="spacingAndGlyphs">pro</text>
   </g>
-  <line x1="784" y1="296" x2="1362" y2="296" stroke="#ff2d4f" stroke-width="3"/>
+  <line x1="290" y1="296" x2="1150" y2="296" stroke="url(#rule)" stroke-width="3"/>
+  <g class="mono">
+    <rect x="1182" y="196" width="132" height="66" rx="8" fill="#14110a" stroke="#ffc34d" stroke-width="1.6"/>
+    <text x="1248" y="241" text-anchor="middle" font-size="34" font-weight="800" class="gold">v3.0</text>
+  </g>
 
   <!-- feature chips -->
   <g class="mono" font-size="14" font-weight="700" letter-spacing="2.4">
-    <text x="290" y="336" class="white"><tspan class="red">+ </tspan>BUG HUNTING ARSENAL</text>
-    <text x="660" y="336" class="white"><tspan class="red">+ </tspan>RED TEAM PIPELINE</text>
-    <text x="1000" y="336" class="white"><tspan class="red">+ </tspan>CROSS-HARNESS AGENT SKILLS</text>
+    <text x="290" y="336" class="white"><tspan class="gold">+ </tspan>KNOWLEDGE-BASE GROUNDED</text>
+    <text x="700" y="336" class="white"><tspan class="red">+ </tspan>BUG HUNTING ARSENAL</text>
+    <text x="1060" y="336" class="white"><tspan class="red">+ </tspan>RED TEAM PIPELINE</text>
   </g>
-  <text x="290" y="384" class="mono muted" font-size="19" letter-spacing="0.2">112 Agent Skills for bug hunting and external red-team work - Claude Code, OpenCode, Codex CLI, Hermes Agent, and Google AntiGravity.</text>
+  <text x="290" y="384" class="mono muted" font-size="19" letter-spacing="0.2">112 Agent Skills for bug hunting and red-team work, grounded on 15,541 disclosed reports and CVE/KEV data.</text>
 
   <!-- spec card -->
   <g class="mono">
-    <rect x="1480" y="140" width="360" height="140" rx="6" fill="#0b0c12" stroke="#ff2d4f" stroke-width="1.4"/>
-    <circle cx="1506" cy="168" r="5" fill="#ff2d4f"/>
-    <text x="1522" y="173" font-size="13" font-weight="800" letter-spacing="2.5" class="red">MULTI-HARNESS</text>
-    <line x1="1504" y1="190" x2="1816" y2="190" stroke="#2a2c3a"/>
-    <text x="1504" y="215" font-size="11" letter-spacing="2" class="dim">CHANNEL</text>
-    <text x="1816" y="215" text-anchor="end" font-size="12" class="white">main - MIT</text>
-    <text x="1504" y="239" font-size="11" letter-spacing="2" class="dim">AUTHOR</text>
-    <text x="1816" y="239" text-anchor="end" font-size="12" class="white">Sachin Sharma</text>
-    <text x="1504" y="263" font-size="11" letter-spacing="2" class="dim">UPDATED</text>
-    <text x="1816" y="263" text-anchor="end" font-size="12" class="white">2026-06</text>
+    <rect x="1480" y="120" width="360" height="176" rx="6" fill="#0b0c12" stroke="#ffc34d" stroke-width="1.4"/>
+    <circle cx="1506" cy="148" r="5" fill="#ffc34d"/>
+    <text x="1522" y="153" font-size="13" font-weight="800" letter-spacing="2.5" class="gold">PRO EDITION</text>
+    <line x1="1504" y1="170" x2="1816" y2="170" stroke="#2a2c3a"/>
+    <text x="1504" y="195" font-size="11" letter-spacing="2" class="dim">VERSION</text>
+    <text x="1816" y="195" text-anchor="end" font-size="12" class="white">3.0.0 - MIT / CC BY 4.0</text>
+    <text x="1504" y="219" font-size="11" letter-spacing="2" class="dim">BASED ON</text>
+    <text x="1816" y="219" text-anchor="end" font-size="12" class="white">Claude-BugHunter 2.1</text>
+    <text x="1504" y="243" font-size="11" letter-spacing="2" class="dim">ORIGINAL</text>
+    <text x="1816" y="243" text-anchor="end" font-size="12" class="white">Sachin Sharma</text>
+    <text x="1504" y="267" font-size="11" letter-spacing="2" class="dim">UPDATED</text>
+    <text x="1816" y="267" text-anchor="end" font-size="12" class="white">2026-12</text>
   </g>
 
-  <!-- what changed -->
+  <!-- what's new in 3.0 -->
   <g class="mono" transform="translate(80 446)">
-    <text x="0" y="0" font-size="11" letter-spacing="3" font-weight="800" class="dim">WHAT CHANGED</text>
-    <line x1="170" y1="-4" x2="1760" y2="-4" stroke="#1d1f2b"/>
+    <text x="0" y="0" font-size="11" letter-spacing="3" font-weight="800" class="gold">WHAT'S NEW IN 3.0</text>
+    <line x1="200" y1="-4" x2="1760" y2="-4" stroke="#1d1f2b"/>
     <g font-size="13">
-      <text x="0" y="40" class="red" font-weight="800">&gt;</text>
-      <text x="24" y="40" class="white" font-weight="800" letter-spacing="1.5">CROSS-HARNESS INSTALL</text>
-      <text x="24" y="60" class="muted">Claude Code + OpenCode + Codex + Hermes</text>
+      <text x="0" y="40" class="gold" font-weight="800">&gt;</text>
+      <text x="24" y="40" class="white" font-weight="800" letter-spacing="1.5">+27 SKILLS, 17 HUNT CLASSES</text>
+      <text x="24" y="60" class="muted">business logic, paywalls, workflows, WAF, Django</text>
 
-      <text x="600" y="40" class="red" font-weight="800">&gt;</text>
-      <text x="624" y="40" class="white" font-weight="800" letter-spacing="1.5">CODEX-SAFE FRONTMATTER</text>
-      <text x="624" y="60" class="muted">strict YAML, 1024-char descriptions</text>
+      <text x="600" y="40" class="gold" font-weight="800">&gt;</text>
+      <text x="624" y="40" class="white" font-weight="800" letter-spacing="1.5">OFFLINE KNOWLEDGE BASE</text>
+      <text x="624" y="60" class="muted">H1 reports, CVE/KEV, exploits, Sigma, ATT&amp;CK</text>
 
-      <text x="1200" y="40" class="red" font-weight="800">&gt;</text>
-      <text x="1224" y="40" class="white" font-weight="800" letter-spacing="1.5">BURP MCP PORTS</text>
-      <text x="1224" y="60" class="muted">OpenCode JSON, Codex TOML, Hermes YAML</text>
+      <text x="1200" y="40" class="gold" font-weight="800">&gt;</text>
+      <text x="1224" y="40" class="white" font-weight="800" letter-spacing="1.5">CBH KB SEARCH</text>
+      <text x="1224" y="60" class="muted">precedent, CVEs and exploits while hunting</text>
 
-      <text x="0" y="96" class="red" font-weight="800">&gt;</text>
-      <text x="24" y="96" class="white" font-weight="800" letter-spacing="1.5">AUTO-TRIGGERS BY TOPIC</text>
-      <text x="24" y="116" class="muted">skills load from prompt content</text>
+      <text x="0" y="96" class="gold" font-weight="800">&gt;</text>
+      <text x="24" y="96" class="white" font-weight="800" letter-spacing="1.5">FINDING LIFECYCLE</text>
+      <text x="24" y="116" class="muted">remediation, fix retest, detection mapping</text>
 
-      <text x="600" y="96" class="red" font-weight="800">&gt;</text>
-      <text x="624" y="96" class="white" font-weight="800" letter-spacing="1.5">7-QUESTION VALIDATION GATE</text>
-      <text x="624" y="116" class="muted">kills false positives before reports</text>
+      <text x="600" y="96" class="gold" font-weight="800">&gt;</text>
+      <text x="624" y="96" class="white" font-weight="800" letter-spacing="1.5">CITATION-VERIFIED</text>
+      <text x="624" y="116" class="muted">every cited report checked against the corpus</text>
 
-      <text x="1200" y="96" class="red" font-weight="800">&gt;</text>
-      <text x="1224" y="96" class="white" font-weight="800" letter-spacing="1.5">6-PHASE WORKFLOW</text>
-      <text x="1224" y="116" class="muted">scope - recon - hunt - validate - ship</text>
+      <text x="1200" y="96" class="gold" font-weight="800">&gt;</text>
+      <text x="1224" y="96" class="white" font-weight="800" letter-spacing="1.5">CODE AND RED TEAM</text>
+      <text x="1224" y="116" class="muted">patch diffing, white-box audit, AD, emulation</text>
     </g>
   </g>
 
   <!-- stats band -->
   <g transform="translate(80 592)">
     <line x1="0" y1="0" x2="1760" y2="0" stroke="#2a2c3a"/>
-    <line x1="842" y1="0" x2="918" y2="0" stroke="#ff2d4f" stroke-width="3"/>
+    <line x1="842" y1="0" x2="918" y2="0" stroke="url(#rule)" stroke-width="3"/>
     <g class="sans" font-weight="800" text-anchor="middle">
       <text x="147" y="66" font-size="52" class="red">112</text>
       <text x="440" y="66" font-size="52" class="red">16</text>
       <text x="733" y="66" font-size="52" class="red">75</text>
-      <text x="1027" y="66" font-size="52" class="red">681</text>
-      <text x="1320" y="66" font-size="52" class="cyan">5</text>
-      <text x="1613" y="66" font-size="52" class="amber">MIT</text>
+      <text x="1027" y="66" font-size="52" class="gold">1,147</text>
+      <text x="1320" y="66" font-size="52" class="cyan">15.5K</text>
+      <text x="1613" y="66" font-size="52" class="gold">MIT</text>
     </g>
     <g class="mono" font-size="11" font-weight="800" letter-spacing="3" text-anchor="middle">
       <text x="147" y="100" class="muted">SKILLS</text>
       <text x="440" y="100" class="muted">COMMANDS</text>
       <text x="733" y="100" class="muted">HUNT MODULES</text>
-      <text x="1027" y="100" class="muted">H1 REPORTS</text>
-      <text x="1320" y="100" class="muted">HARNESSES</text>
+      <text x="1027" y="100" class="muted">CITED H1 REPORTS</text>
+      <text x="1320" y="100" class="muted">KB REPORTS</text>
       <text x="1613" y="100" class="muted">LICENSE</text>
     </g>
   </g>
@@ -156,14 +173,14 @@
   <!-- terminal -->
   <g class="mono" transform="translate(80 700)">
     <rect x="0" y="0" width="1760" height="76" rx="6" fill="#0b0c12" stroke="#2a2c3a"/>
-    <circle cx="24" cy="19" r="4" fill="#b81e37"/>
+    <circle cx="24" cy="19" r="4" fill="#ffc34d"/>
     <circle cx="40" cy="19" r="4" fill="#5f6070"/>
     <circle cx="56" cy="19" r="4" fill="#5f6070"/>
-    <text x="84" y="23" font-size="11" letter-spacing="1.6" class="dim">agent skills session - ~/.claude/skills + ~/.agents/skills + ~/.hermes/skills + ~/.gemini/config/skills</text>
+    <text x="84" y="23" font-size="11" letter-spacing="1.6" class="dim">claude code - plugin marketplace</text>
     <line x1="0" y1="34" x2="1760" y2="34" stroke="#202230"/>
-    <text x="24" y="58" font-size="13" font-weight="800" class="red">&gt;</text>
-    <text x="48" y="58" font-size="13" class="white">bash scripts/install.sh --all --burp-mcp</text>
-    <text x="462" y="58" font-size="12" class="dim"># 112 skills across Claude Code, OpenCode, Codex CLI, Hermes Agent, Google AntiGravity</text>
-    <text x="1736" y="58" font-size="12" text-anchor="end" class="red" font-weight="800">SHIP WITH DISCIPLINE</text>
+    <text x="24" y="58" font-size="13" font-weight="800" class="gold">&gt;</text>
+    <text x="48" y="58" font-size="13" class="white">/plugin marketplace add offsec-ttps/BugHunter-Pro</text>
+    <text x="500" y="58" font-size="12" class="dim"># 112 skills across Claude Code, OpenCode, Codex CLI, Hermes, AntiGravity; KB tools in PentAGI</text>
+    <text x="1736" y="58" font-size="12" text-anchor="end" class="gold" font-weight="800">HUNT WITH EVIDENCE</text>
   </g>
 </svg>
