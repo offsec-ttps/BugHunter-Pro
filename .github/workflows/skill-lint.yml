@@ -15,6 +15,11 @@ on:
       - "scripts/gen_skill_index.py"
       - "scripts/gen_skill_catalog.py"
       - "docs/skills.md"
+      - "scripts/gen_diagrams.py"
+      - "assets/capability-map.svg"
+      - "assets/architecture-overview.svg"
+      - "docs/assets/capability-map.svg"
+      - "docs/assets/architecture-overview.svg"
       - "scripts/lint_skills.py"
       - "scripts/.identifier-denylist.sha256"
       - ".github/workflows/skill-lint.yml"
@@ -28,6 +33,11 @@ on:
       - "scripts/gen_skill_index.py"
       - "scripts/gen_skill_catalog.py"
       - "docs/skills.md"
+      - "scripts/gen_diagrams.py"
+      - "assets/capability-map.svg"
+      - "assets/architecture-overview.svg"
+      - "docs/assets/capability-map.svg"
+      - "docs/assets/architecture-overview.svg"
       - "scripts/lint_skills.py"
   workflow_dispatch:
 
@@ -60,6 +70,11 @@ jobs:
 
       - name: Check the generated skill catalog (docs/skills.md)
         run: python3 scripts/gen_skill_catalog.py --check
+
+      # Fails when a skill on disk is not placed in the diagram tables, or when the
+      # committed SVGs differ from what the script generates.
+      - name: Check the generated diagrams (capability map + architecture overview)
+        run: python3 scripts/gen_diagrams.py --check
 
       - name: Summary
         if: always()

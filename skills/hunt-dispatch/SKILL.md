@@ -256,6 +256,7 @@ hunt-app-dos         hunt-crlf-injection  hunt-email-abuse
 hunt-prototype-pollution hunt-file-processing hunt-crypto-misuse
 hunt-entitlement-paywall hunt-workflow-bypass hunt-parser-differential
 hunt-expression-injection hunt-waf-bypass hunt-django
+hunt-mobile-webview-deeplink hunt-electron-desktop hunt-browser-extension
 ```
 
 report format: `report-writing` (`bugcrowd-reporting` if the target is on bugcrowd).
